@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>HTML Table to CSV Converter — Free, No Upload, In-Browser</title>
+<meta name="description" content="Paste an HTML table copied from any web page and download clean CSV — RFC 4180 quoting, UTF-8 BOM for Excel, merged cells expanded. Free, runs in your browser." />
+<link rel="canonical" href="https://2chil.github.io/GridToSheet/html-table-to-csv.html" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta name="theme-color" content="#0a0f1f" />
+<meta property="og:site_name" content="GridToSheet" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="HTML Table to CSV Converter — Free, No Upload, In-Browser" />
+<meta property="og:description" content="Paste an HTML table copied from any web page and download clean CSV — RFC 4180 quoting, UTF-8 BOM for Excel, merged cells expanded. Free, runs in your browser." />
+<meta property="og:url" content="https://2chil.github.io/GridToSheet/html-table-to-csv.html" />
+<meta property="og:image" content="https://2chil.github.io/GridToSheet/assets/og-image.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="HTML Table to CSV Converter — Free, No Upload, In-Browser" />
+<meta name="twitter:description" content="Paste an HTML table copied from any web page and download clean CSV — RFC 4180 quoting, UTF-8 BOM for Excel, merged cells expanded. Free, runs in your browser." />
+<meta name="twitter:image" content="https://2chil.github.io/GridToSheet/assets/og-image.png" />
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="assets/style.css" />
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebApplication",
+   "name": "HTML table to CSV",
+   "url": "https://2chil.github.io/GridToSheet/html-table-to-csv.html",
+   "applicationCategory": "UtilitiesApplication",
+   "operatingSystem": "Any browser",
+   "isAccessibleForFree": true,
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   },
+   "description": "Paste an HTML table copied from any web page and download clean CSV — RFC 4180 quoting, UTF-8 BOM for Excel, merged cells expanded. Free, runs in your browser."
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "GridToSheet",
+     "item": "https://2chil.github.io/GridToSheet/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "HTML table to CSV",
+     "item": "https://2chil.github.io/GridToSheet/html-table-to-csv.html"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Is this HTML table to CSV converter free?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. The converter is free and unlimited, with no account and no upload. It runs entirely in your browser."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is my table uploaded anywhere?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. The conversion happens in this tab with JavaScript; the pasted content never leaves your device."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does it handle merged cells (colspan / rowspan)?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. Merged cells are expanded so the content is repeated into the columns or rows they cover and every column stays aligned."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Why does the CSV open correctly in Excel with Korean or Japanese text?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The CSV includes a UTF-8 byte-order mark (BOM) and CRLF line endings, which tells desktop Excel that the file is UTF-8 — so accents and CJK characters stay readable."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can it convert several tables at once?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Paste content that contains several HTML tables and you can switch between them with the table buttons above the preview. Each table is converted separately."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body data-tool="csv">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="assets/favicon.svg" alt="" width="28" height="28">GridToSheet</a>
+    <nav class="site-nav" aria-label="Main">
+      <a class="nav-hide-m" href="index.html#features">Features</a>
+      <a class="nav-hide-m" href="index.html#pro">Pro</a>
+      <a href="index.html#tools">Free tools</a>
+      <a class="nav-hide-m" href="privacy.html">Privacy</a>
+      <a class="nav-hide-m" href="about.html">About</a>
+      <a class="nav-cta" href="index.html#install">Get the extension</a>
+    </nav>
+  </div>
+</header>
+<main id="main" class="wrap tool-page">
+  <p class="breadcrumb"><a href="index.html">Home</a> / <a href="index.html#tools">Free tools</a> / HTML table to CSV</p>
+  <span class="kicker">Free web tool · runs in your browser</span>
+  <h1>HTML Table to CSV Converter</h1>
+  <p class="lead">Paste a table copied from any web page and get a clean CSV file — quoting, UTF-8 BOM and merged-cell expansion included. Nothing is uploaded.</p>
+
+  <section class="tool" aria-label="HTML table to CSV converter">
+    <div class="drop-zone" id="dropZone">
+      <textarea id="toolInput" spellcheck="false" aria-label="Paste a table here" placeholder="Paste HTML table code, or copy a table from a web page and press Ctrl+V (⌘V) here…"></textarea>
+    </div>
+    <div class="tool-actions">
+      <button type="button" class="btn btn-primary" id="toolPasteBtn">Paste from clipboard</button>
+      <label class="btn btn-ghost">Choose file…<input type="file" id="toolFile" accept=".html,.htm,.txt,.csv,.tsv,.md" hidden></label>
+      <button type="button" class="btn btn-ghost" id="toolClearBtn">Clear</button>
+    </div>
+    <p class="status" id="toolStatus" role="status" aria-live="polite"></p>
+    <div id="tablePicker" class="tool-actions" hidden></div>
+
+    <div id="previewWrap" hidden>
+      <p class="preview-meta" id="previewMeta"></p>
+      <div class="preview-scroll"><table class="data-preview" id="previewTable"></table></div>
+      <div class="result-actions" id="resultActions"></div>
+    </div>
+
+    <div class="tool-notes">
+      <div><b>Nothing is uploaded</b>The conversion runs in this tab with JavaScript. No server, no account, no analytics.</div>
+      <div><b>Works offline</b>Save the page and use it without a network connection — all code and libraries are local.</div>
+      <div><b>Merged cells handled</b>Colspan and rowspan are expanded so every column stays aligned.</div>
+    </div>
+  </section>
+
+  
+
+  <div class="prose">
+    <h2>How to convert an HTML table to CSV</h2>
+    <ol>
+      <li><strong>Copy the table</strong> on the website: select it with the mouse and press <code>Ctrl+C</code> (⌘C), or copy the page's table HTML source.</li>
+      <li><strong>Paste</strong> it into the box above — press <code>Ctrl+V</code> (⌘V) or use <em>Paste from clipboard</em>. The table is detected instantly.</li>
+      <li><strong>Download CSV</strong> or <em>Copy CSV</em>. Paste the copied text into Excel, Google Sheets, Numbers or any tool that imports CSV.</li>
+    </ol>
+
+    <h2>What this converter handles</h2>
+    <ul>
+      <li>Standard HTML <code>&lt;table&gt;</code> with <code>&lt;thead&gt;</code> / <code>&lt;tbody&gt;</code> and <code>&lt;th&gt;</code> headers.</li>
+      <li><code>colspan</code> and <code>rowspan</code> merged cells, expanded into a complete grid.</li>
+      <li>Commas, quotes and line breaks inside cells — quoted per RFC 4180 so nothing shifts a column.</li>
+      <li>Cells that start with <code>=</code>, <code>+</code>, <code>-</code> or <code>@</code> are guarded with a leading apostrophe to stop spreadsheet formula injection (negative numbers such as <code>-42</code> are left as numbers).</li>
+      <li>Pasted tab-separated text (for example copied from Excel) is also accepted and converted to CSV.</li>
+    </ul>
+
+    <h2>Good to know</h2>
+    <p>The CSV file is saved with a UTF-8 BOM and Windows-style CRLF line endings, which opens correctly in Excel on Windows and macOS as well as in Google Sheets.</p>
+<p>No rows are removed or truncated — the free converter has no limits.</p>
+
+    <h2>Frequently asked questions</h2>
+    <div class="faq">
+<details><summary>Is this HTML table to CSV converter free?</summary><p>Yes. The converter is free and unlimited, with no account and no upload. It runs entirely in your browser.</p></details>
+<details><summary>Is my table uploaded anywhere?</summary><p>No. The conversion happens in this tab with JavaScript; the pasted content never leaves your device.</p></details>
+<details><summary>Does it handle merged cells (colspan / rowspan)?</summary><p>Yes. Merged cells are expanded so the content is repeated into the columns or rows they cover and every column stays aligned.</p></details>
+<details><summary>Why does the CSV open correctly in Excel with Korean or Japanese text?</summary><p>The CSV includes a UTF-8 byte-order mark (BOM) and CRLF line endings, which tells desktop Excel that the file is UTF-8 — so accents and CJK characters stay readable.</p></details>
+<details><summary>Can it convert several tables at once?</summary><p>Paste content that contains several HTML tables and you can switch between them with the table buttons above the preview. Each table is converted separately.</p></details>
+</div>
+
+    <div class="callout">
+      <p><strong>Doing this every day?</strong> The GridToSheet Chrome extension does the same thing with one click on any page — it detects HTML tables, ARIA grids and div-based data grids, highlights them on hover and copies straight to Excel, Google Sheets, CSV or Markdown. Free forever; Pro adds real <code>.xlsx</code>, multi-table export, scroll capture and column filters.</p>
+      <p><a href="index.html#install">Get the extension</a> · <a href="index.html#tools">More free tools</a></p>
+    </div>
+  </div>
+
+  <section class="related">
+    <h2>More free table tools</h2>
+    <div class="tools-grid">
+      <a class="tool-link" href="html-table-to-excel.html"><i>FREE TOOL</i><b>HTML Table to Excel (.xlsx)</b><span>Turn a pasted HTML table into a real Excel workbook with numeric cells and number formats.</span></a>
+<a class="tool-link" href="html-table-to-markdown.html"><i>FREE TOOL</i><b>HTML Table to Markdown</b><span>Convert a pasted HTML table to a GitHub-flavoured Markdown table for Notion, Obsidian, GitHub or LLM prompts.</span></a>
+<a class="tool-link" href="html-table-to-json.html"><i>FREE TOOL</i><b>HTML Table to JSON</b><span>Convert a pasted HTML table to a JSON array of objects keyed by the header row.</span></a>
+<a class="tool-link" href="csv-to-markdown.html"><i>FREE TOOL</i><b>CSV to Markdown Table</b><span>Paste CSV, TSV or Excel-copied cells and get a clean Markdown table.</span></a>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <span>© 2026 GridToSheet · Free tools run 100% in your browser.</span>
+    <nav aria-label="Footer">
+      <a href="index.html">Home</a>
+      <a href="html-table-to-csv.html">HTML to CSV</a>
+      <a href="html-table-to-excel.html">HTML to Excel</a>
+      <a href="html-table-to-markdown.html">HTML to Markdown</a>
+      <a href="csv-to-markdown.html">CSV to Markdown</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="about.html">About</a>
+      <a href="https://github.com/2chil/GridToSheet" rel="noopener">GitHub</a>
+    </nav>
+  </div>
+</footer>
+<script src="assets/js/numbers.js"></script>
+<script src="assets/js/grid.js"></script>
+<script src="assets/js/tableparse.js"></script>
+<script src="assets/js/tools.js"></script>
+</body>
+</html>

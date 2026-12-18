@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>About GridToSheet — Web Table to Excel, CSV &amp; Markdown</title>
+<meta name="description" content="About GridToSheet: a Manifest V3 Chrome extension and free in-browser tools that copy web tables to Excel, Google Sheets, CSV, Markdown and JSON — fully local." />
+<link rel="canonical" href="https://2chil.github.io/GridToSheet/about.html" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta name="theme-color" content="#0a0f1f" />
+<meta property="og:site_name" content="GridToSheet" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="About GridToSheet — Web Table to Excel, CSV &amp; Markdown" />
+<meta property="og:description" content="About GridToSheet: a Manifest V3 Chrome extension and free in-browser tools that copy web tables to Excel, Google Sheets, CSV, Markdown and JSON — fully local." />
+<meta property="og:url" content="https://2chil.github.io/GridToSheet/about.html" />
+<meta property="og:image" content="https://2chil.github.io/GridToSheet/assets/og-image.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="About GridToSheet — Web Table to Excel, CSV &amp; Markdown" />
+<meta name="twitter:description" content="About GridToSheet: a Manifest V3 Chrome extension and free in-browser tools that copy web tables to Excel, Google Sheets, CSV, Markdown and JSON — fully local." />
+<meta name="twitter:image" content="https://2chil.github.io/GridToSheet/assets/og-image.png" />
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="assets/favicon.svg" alt="" width="28" height="28">GridToSheet</a>
+    <nav class="site-nav" aria-label="Main">
+      <a class="nav-hide-m" href="index.html#features">Features</a>
+      <a class="nav-hide-m" href="index.html#pro">Pro</a>
+      <a href="index.html#tools">Free tools</a>
+      <a class="nav-hide-m" href="privacy.html">Privacy</a>
+      <a class="nav-hide-m" href="about.html">About</a>
+      <a class="nav-cta" href="index.html#install">Get the extension</a>
+    </nav>
+  </div>
+</header>
+<main id="main" class="wrap tool-page">
+  <div class="prose">
+    <span class="kicker">About</span>
+    <h1>About GridToSheet</h1>
+    <p class="lead">GridToSheet turns the tables you see on web pages into clean spreadsheets and text — inside your browser, without accounts, uploads or subscriptions.</p>
+
+    <h2>Why it exists</h2>
+    <p>Copying a table from a website usually means selecting it by hand, pasting into Excel or Google Sheets and then fixing whatever broke: a merged header that ate a column, a price split at the comma, Korean or Japanese text turned into mojibake, or a dashboard grid that only renders the rows visible on screen. GridToSheet handles those cases on purpose:</p>
+    <ul>
+      <li>HTML tables — including <code>colspan</code> / <code>rowspan</code> merged headers, expanded so columns stay aligned.</li>
+      <li>ARIA data grids — <code>role="grid"</code>, <code>role="table"</code> and <code>role="treegrid"</code> widgets used by modern dashboards.</li>
+      <li>Div-based and CSS grids — repeated rows whose cells line up in columns.</li>
+      <li>Locale-aware numbers — <code>1,420</code> stays 1,420, <code>1.420,50</code> becomes 1420.5, <code>12,5 %</code> becomes 0.125 with a percentage format, while codes with leading zeros and long IDs stay text.</li>
+    </ul>
+
+    <h2>How it is built</h2>
+    <ul>
+      <li><strong>Manifest V3</strong>, vanilla JavaScript, no frameworks.</li>
+      <li><strong>Minimal permissions</strong>: <code>activeTab</code>, <code>scripting</code>, <code>downloads</code>, <code>contextMenus</code>, <code>storage</code>. No host permissions, no <code>&lt;all_urls&gt;</code>, no always-on content scripts.</li>
+      <li><strong>Local libraries only</strong>: SheetJS (Apache-2.0) is bundled for .xlsx output — no CDNs, no remote code.</li>
+      <li><strong>Five languages</strong>: English, 한국어, 日本語, Español, Deutsch.</li>
+    </ul>
+
+    <h2>Free and Pro</h2>
+    <p>The free tier is genuinely unlimited: copy to Excel / Google Sheets, copy Markdown and download CSV as many times as you like. Pro is a one-time $9 licence sold through Gumroad that adds real .xlsx export (numeric cells, number formats, multiple sheets), one-click export of every table on a page, scroll capture for lazy-loaded and virtualized grids, column selection with row filtering, and per-site recipes. There is no subscription and no recurring charge.</p>
+
+    <h2>Free web tools</h2>
+    <p>Not ready to install the extension? The same export logic powers five free in-browser tools on this site: <a href="html-table-to-csv.html">HTML table to CSV</a>, <a href="html-table-to-excel.html">HTML table to Excel (.xlsx)</a>, <a href="html-table-to-markdown.html">HTML table to Markdown</a>, <a href="html-table-to-json.html">HTML table to JSON</a> and <a href="csv-to-markdown.html">CSV to Markdown</a>. They run locally — the pasted data never leaves your browser.</p>
+
+    <h2>Contact</h2>
+    <p>Found a table that does not convert the way it should? Open an issue at <a href="https://github.com/2chil/GridToSheet/issues" rel="noopener" target="_blank">github.com/2chil/GridToSheet/issues</a> (or email <a href="mailto:pook11196@gmail.com">pook11196@gmail.com</a>) and include the page URL if it is public — real-world tables are the best test cases.</p>
+    <p class="micro">GridToSheet is an independent project. Chrome is a trademark of Google LLC. SheetJS is a trademark of SheetJS LLC.</p>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <span>© 2026 GridToSheet · Free tools run 100% in your browser.</span>
+    <nav aria-label="Footer">
+      <a href="index.html">Home</a>
+      <a href="html-table-to-csv.html">HTML to CSV</a>
+      <a href="html-table-to-excel.html">HTML to Excel</a>
+      <a href="html-table-to-markdown.html">HTML to Markdown</a>
+      <a href="csv-to-markdown.html">CSV to Markdown</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="about.html">About</a>
+      <a href="https://github.com/2chil/GridToSheet" rel="noopener">GitHub</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

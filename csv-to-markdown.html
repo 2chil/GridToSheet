@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>CSV to Markdown Table Converter — Free, Instant, No Upload</title>
+<meta name="description" content="Paste CSV, TSV or Excel-copied cells and get a clean GitHub-flavoured Markdown table. Free, in-browser, no upload, handles quoted fields and semicolons." />
+<link rel="canonical" href="https://2chil.github.io/GridToSheet/csv-to-markdown.html" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta name="theme-color" content="#0a0f1f" />
+<meta property="og:site_name" content="GridToSheet" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="CSV to Markdown Table Converter — Free, Instant, No Upload" />
+<meta property="og:description" content="Paste CSV, TSV or Excel-copied cells and get a clean GitHub-flavoured Markdown table. Free, in-browser, no upload, handles quoted fields and semicolons." />
+<meta property="og:url" content="https://2chil.github.io/GridToSheet/csv-to-markdown.html" />
+<meta property="og:image" content="https://2chil.github.io/GridToSheet/assets/og-image.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="CSV to Markdown Table Converter — Free, Instant, No Upload" />
+<meta name="twitter:description" content="Paste CSV, TSV or Excel-copied cells and get a clean GitHub-flavoured Markdown table. Free, in-browser, no upload, handles quoted fields and semicolons." />
+<meta name="twitter:image" content="https://2chil.github.io/GridToSheet/assets/og-image.png" />
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="assets/style.css" />
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebApplication",
+   "name": "CSV to Markdown",
+   "url": "https://2chil.github.io/GridToSheet/csv-to-markdown.html",
+   "applicationCategory": "UtilitiesApplication",
+   "operatingSystem": "Any browser",
+   "isAccessibleForFree": true,
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   },
+   "description": "Paste CSV, TSV or Excel-copied cells and get a clean GitHub-flavoured Markdown table. Free, in-browser, no upload, handles quoted fields and semicolons."
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "GridToSheet",
+     "item": "https://2chil.github.io/GridToSheet/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "CSV to Markdown",
+     "item": "https://2chil.github.io/GridToSheet/csv-to-markdown.html"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Which separators are supported?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Comma, semicolon, tab (TSV — what Excel and Google Sheets put on the clipboard) and Markdown pipe tables. The delimiter is detected automatically; quoted CSV fields with commas and line breaks are parsed correctly."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is this tool free?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes — free, unlimited, no account and no upload."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body data-tool="csv-to-markdown">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="assets/favicon.svg" alt="" width="28" height="28">GridToSheet</a>
+    <nav class="site-nav" aria-label="Main">
+      <a class="nav-hide-m" href="index.html#features">Features</a>
+      <a class="nav-hide-m" href="index.html#pro">Pro</a>
+      <a href="index.html#tools">Free tools</a>
+      <a class="nav-hide-m" href="privacy.html">Privacy</a>
+      <a class="nav-hide-m" href="about.html">About</a>
+      <a class="nav-cta" href="index.html#install">Get the extension</a>
+    </nav>
+  </div>
+</header>
+<main id="main" class="wrap tool-page">
+  <p class="breadcrumb"><a href="index.html">Home</a> / <a href="index.html#tools">Free tools</a> / CSV to Markdown</p>
+  <span class="kicker">Free web tool · runs in your browser</span>
+  <h1>CSV to Markdown Table Converter</h1>
+  <p class="lead">Paste comma-separated (or tab-separated) values and get a clean Markdown pipe table — for docs, issues, Notion, Obsidian or AI prompts.</p>
+
+  <section class="tool" aria-label="CSV to Markdown converter">
+    <div class="drop-zone" id="dropZone">
+      <textarea id="toolInput" spellcheck="false" aria-label="Paste a table here" placeholder="Paste CSV, TSV or cells copied from Excel / Google Sheets here…"></textarea>
+    </div>
+    <div class="tool-actions">
+      <button type="button" class="btn btn-primary" id="toolPasteBtn">Paste from clipboard</button>
+      <label class="btn btn-ghost">Choose file…<input type="file" id="toolFile" accept=".html,.htm,.txt,.csv,.tsv,.md" hidden></label>
+      <button type="button" class="btn btn-ghost" id="toolClearBtn">Clear</button>
+    </div>
+    <p class="status" id="toolStatus" role="status" aria-live="polite"></p>
+    <div id="tablePicker" class="tool-actions" hidden></div>
+
+    <div id="previewWrap" hidden>
+      <p class="preview-meta" id="previewMeta"></p>
+      <div class="preview-scroll"><table class="data-preview" id="previewTable"></table></div>
+      <div class="result-actions" id="resultActions"></div>
+    </div>
+
+    <div class="tool-notes">
+      <div><b>Nothing is uploaded</b>The conversion runs in this tab with JavaScript. No server, no account, no analytics.</div>
+      <div><b>Works offline</b>Save the page and use it without a network connection — all code and libraries are local.</div>
+      <div><b>Merged cells handled</b>Colspan and rowspan are expanded so every column stays aligned.</div>
+    </div>
+  </section>
+
+  
+
+  <div class="prose">
+    <h2>How to convert CSV or TSV to a Markdown table</h2>
+    <ol>
+      <li><strong>Copy cells</strong> from Excel or Google Sheets (they arrive as tab-separated text), or copy CSV text.</li>
+      <li><strong>Paste</strong> into the box above — commas, semicolons, tabs and quoted fields are detected automatically.</li>
+      <li>Press <strong>Copy Markdown</strong> or <strong>Download Markdown</strong>.</li>
+    </ol>
+
+    <h2>What this converter handles</h2>
+    <ul>
+      <li>RFC 4180 CSV with quotes, embedded commas, quotes (<code>""</code>) and line breaks.</li>
+      <li>Tab-separated values straight from Excel or Google Sheets; semicolon-separated CSV from European locales.</li>
+      <li>The first row becomes the Markdown header; the rest become body rows.</li>
+      <li>Already-Markdown pipe tables are accepted too — the separator row is dropped and rebuilt.</li>
+    </ul>
+
+    <h2>Good to know</h2>
+    <p>Numeric columns are right-aligned automatically (<code>---:</code>).</p>
+
+    <h2>Frequently asked questions</h2>
+    <div class="faq">
+<details><summary>Which separators are supported?</summary><p>Comma, semicolon, tab (TSV — what Excel and Google Sheets put on the clipboard) and Markdown pipe tables. The delimiter is detected automatically; quoted CSV fields with commas and line breaks are parsed correctly.</p></details>
+<details><summary>Is this tool free?</summary><p>Yes — free, unlimited, no account and no upload.</p></details>
+</div>
+
+    <div class="callout">
+      <p><strong>Doing this every day?</strong> The GridToSheet Chrome extension does the same thing with one click on any page — it detects HTML tables, ARIA grids and div-based data grids, highlights them on hover and copies straight to Excel, Google Sheets, CSV or Markdown. Free forever; Pro adds real <code>.xlsx</code>, multi-table export, scroll capture and column filters.</p>
+      <p><a href="index.html#install">Get the extension</a> · <a href="index.html#tools">More free tools</a></p>
+    </div>
+  </div>
+
+  <section class="related">
+    <h2>More free table tools</h2>
+    <div class="tools-grid">
+      <a class="tool-link" href="html-table-to-csv.html"><i>FREE TOOL</i><b>HTML Table to CSV</b><span>Convert a pasted HTML table to CSV — RFC 4180 quoting, UTF-8 BOM for Excel.</span></a>
+<a class="tool-link" href="html-table-to-excel.html"><i>FREE TOOL</i><b>HTML Table to Excel (.xlsx)</b><span>Turn a pasted HTML table into a real Excel workbook with numeric cells and number formats.</span></a>
+<a class="tool-link" href="html-table-to-markdown.html"><i>FREE TOOL</i><b>HTML Table to Markdown</b><span>Convert a pasted HTML table to a GitHub-flavoured Markdown table for Notion, Obsidian, GitHub or LLM prompts.</span></a>
+<a class="tool-link" href="html-table-to-json.html"><i>FREE TOOL</i><b>HTML Table to JSON</b><span>Convert a pasted HTML table to a JSON array of objects keyed by the header row.</span></a>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <span>© 2026 GridToSheet · Free tools run 100% in your browser.</span>
+    <nav aria-label="Footer">
+      <a href="index.html">Home</a>
+      <a href="html-table-to-csv.html">HTML to CSV</a>
+      <a href="html-table-to-excel.html">HTML to Excel</a>
+      <a href="html-table-to-markdown.html">HTML to Markdown</a>
+      <a href="csv-to-markdown.html">CSV to Markdown</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="about.html">About</a>
+      <a href="https://github.com/2chil/GridToSheet" rel="noopener">GitHub</a>
+    </nav>
+  </div>
+</footer>
+<script src="assets/js/numbers.js"></script>
+<script src="assets/js/grid.js"></script>
+<script src="assets/js/tableparse.js"></script>
+<script src="assets/js/tools.js"></script>
+</body>
+</html>

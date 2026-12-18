@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>HTML Table to Excel (.xlsx) Converter — Free, Real XLSX in Browser</title>
+<meta name="description" content="Paste an HTML table and download a real Excel .xlsx workbook with numeric cells, number formats, column widths and auto-filter. Free and 100% in-browser." />
+<link rel="canonical" href="https://2chil.github.io/GridToSheet/html-table-to-excel.html" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta name="theme-color" content="#0a0f1f" />
+<meta property="og:site_name" content="GridToSheet" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="HTML Table to Excel (.xlsx) Converter — Free, Real XLSX in Browser" />
+<meta property="og:description" content="Paste an HTML table and download a real Excel .xlsx workbook with numeric cells, number formats, column widths and auto-filter. Free and 100% in-browser." />
+<meta property="og:url" content="https://2chil.github.io/GridToSheet/html-table-to-excel.html" />
+<meta property="og:image" content="https://2chil.github.io/GridToSheet/assets/og-image.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="HTML Table to Excel (.xlsx) Converter — Free, Real XLSX in Browser" />
+<meta name="twitter:description" content="Paste an HTML table and download a real Excel .xlsx workbook with numeric cells, number formats, column widths and auto-filter. Free and 100% in-browser." />
+<meta name="twitter:image" content="https://2chil.github.io/GridToSheet/assets/og-image.png" />
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="assets/style.css" />
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebApplication",
+   "name": "HTML table to Excel",
+   "url": "https://2chil.github.io/GridToSheet/html-table-to-excel.html",
+   "applicationCategory": "UtilitiesApplication",
+   "operatingSystem": "Any browser",
+   "isAccessibleForFree": true,
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   },
+   "description": "Paste an HTML table and download a real Excel .xlsx workbook with numeric cells, number formats, column widths and auto-filter. Free and 100% in-browser."
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "GridToSheet",
+     "item": "https://2chil.github.io/GridToSheet/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "HTML table to Excel",
+     "item": "https://2chil.github.io/GridToSheet/html-table-to-excel.html"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Does this produce a real Excel file?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes — a genuine .xlsx workbook (OpenXML), not an HTML file with an .xls extension. It opens in Excel, Numbers, LibreOffice Calc and Google Sheets."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Are numbers stored as numbers?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes, when they are unambiguous. 1,420 is stored as the number 1420 with a thousands format; 1.420,50 as 1420.5; $1,240.50 as 1240.5 with a currency format; 12,5 % as 0.125 with a percentage format. Codes with leading zeros, long IDs, phone numbers and dates stay as text."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is my table uploaded to a server?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. The .xlsx file is generated in your browser by the SheetJS library that is bundled with this page."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can I have multiple sheets?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "This free page creates one sheet for one table. The GridToSheet Chrome extension exports every table on a page into one workbook with one sheet per table."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body data-tool="excel">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="assets/favicon.svg" alt="" width="28" height="28">GridToSheet</a>
+    <nav class="site-nav" aria-label="Main">
+      <a class="nav-hide-m" href="index.html#features">Features</a>
+      <a class="nav-hide-m" href="index.html#pro">Pro</a>
+      <a href="index.html#tools">Free tools</a>
+      <a class="nav-hide-m" href="privacy.html">Privacy</a>
+      <a class="nav-hide-m" href="about.html">About</a>
+      <a class="nav-cta" href="index.html#install">Get the extension</a>
+    </nav>
+  </div>
+</header>
+<main id="main" class="wrap tool-page">
+  <p class="breadcrumb"><a href="index.html">Home</a> / <a href="index.html#tools">Free tools</a> / HTML table to Excel</p>
+  <span class="kicker">Free web tool · runs in your browser</span>
+  <h1>HTML Table to Excel Converter (.xlsx)</h1>
+  <p class="lead">Paste a table from any web page and download a real Excel workbook — with numbers stored as numbers and the right number formats. Free, and it never leaves your browser.</p>
+
+  <section class="tool" aria-label="HTML table to Excel converter">
+    <div class="drop-zone" id="dropZone">
+      <textarea id="toolInput" spellcheck="false" aria-label="Paste a table here" placeholder="Paste HTML table code, or copy a table from a web page and press Ctrl+V (⌘V) here…"></textarea>
+    </div>
+    <div class="tool-actions">
+      <button type="button" class="btn btn-primary" id="toolPasteBtn">Paste from clipboard</button>
+      <label class="btn btn-ghost">Choose file…<input type="file" id="toolFile" accept=".html,.htm,.txt,.csv,.tsv,.md" hidden></label>
+      <button type="button" class="btn btn-ghost" id="toolClearBtn">Clear</button>
+    </div>
+    <p class="status" id="toolStatus" role="status" aria-live="polite"></p>
+    <div id="tablePicker" class="tool-actions" hidden></div>
+
+    <div id="previewWrap" hidden>
+      <p class="preview-meta" id="previewMeta"></p>
+      <div class="preview-scroll"><table class="data-preview" id="previewTable"></table></div>
+      <div class="result-actions" id="resultActions"></div>
+    </div>
+
+    <div class="tool-notes">
+      <div><b>Nothing is uploaded</b>The conversion runs in this tab with JavaScript. No server, no account, no analytics.</div>
+      <div><b>Works offline</b>Save the page and use it without a network connection — all code and libraries are local.</div>
+      <div><b>Merged cells handled</b>Colspan and rowspan are expanded so every column stays aligned.</div>
+    </div>
+  </section>
+
+  
+
+  <div class="prose">
+    <h2>How to convert an HTML table to an Excel .xlsx file</h2>
+    <ol>
+      <li><strong>Copy the table</strong> from the page (select it and press <code>Ctrl+C</code>, or copy the table's HTML source).</li>
+      <li><strong>Paste</strong> into the box above and check the preview.</li>
+      <li><strong>Download Excel (.xlsx)</strong> — or press <em>Copy for Excel / Google Sheets</em> to paste the rows straight into cells.</li>
+    </ol>
+
+    <h2>What this converter handles</h2>
+    <ul>
+      <li>Locale-aware number parsing: <code>1,420</code> → 1420 (never 1.42), <code>1.420,50</code> → 1420.5, <code>1 420,30</code> → 1420.3, <code>(450.00)</code> → -450.</li>
+      <li>Excel number formats written with the cell: thousands (<code>#,##0</code>), decimals, currency symbols (<code>$</code>, <code>€</code>, <code>£</code>, <code>₩</code>, <code>원</code>) and percentages (percent values are stored as fractions, like Excel expects).</li>
+      <li>Codes with leading zeros (<code>007</code>), long IDs, phone numbers, dates and ranges stay text so Excel does not corrupt them.</li>
+      <li>Header row, auto-filter, fitted column widths, merged <code>colspan</code> / <code>rowspan</code> expanded.</li>
+      <li>Cells that look like formulas stay text — no formula injection.</li>
+    </ul>
+
+    <h2>Good to know</h2>
+    <p>The file is generated by SheetJS (Apache-2.0), bundled locally on this page — there is no upload and no remote script.</p>
+<p>For multi-sheet workbooks, scroll capture and column filters, use the GridToSheet Chrome extension on the <a href="index.html">home page</a>.</p>
+
+    <h2>Frequently asked questions</h2>
+    <div class="faq">
+<details><summary>Does this produce a real Excel file?</summary><p>Yes — a genuine .xlsx workbook (OpenXML), not an HTML file with an .xls extension. It opens in Excel, Numbers, LibreOffice Calc and Google Sheets.</p></details>
+<details><summary>Are numbers stored as numbers?</summary><p>Yes, when they are unambiguous. 1,420 is stored as the number 1420 with a thousands format; 1.420,50 as 1420.5; $1,240.50 as 1240.5 with a currency format; 12,5 % as 0.125 with a percentage format. Codes with leading zeros, long IDs, phone numbers and dates stay as text.</p></details>
+<details><summary>Is my table uploaded to a server?</summary><p>No. The .xlsx file is generated in your browser by the SheetJS library that is bundled with this page.</p></details>
+<details><summary>Can I have multiple sheets?</summary><p>This free page creates one sheet for one table. The GridToSheet Chrome extension exports every table on a page into one workbook with one sheet per table.</p></details>
+</div>
+
+    <div class="callout">
+      <p><strong>Doing this every day?</strong> The GridToSheet Chrome extension does the same thing with one click on any page — it detects HTML tables, ARIA grids and div-based data grids, highlights them on hover and copies straight to Excel, Google Sheets, CSV or Markdown. Free forever; Pro adds real <code>.xlsx</code>, multi-table export, scroll capture and column filters.</p>
+      <p><a href="index.html#install">Get the extension</a> · <a href="index.html#tools">More free tools</a></p>
+    </div>
+  </div>
+
+  <section class="related">
+    <h2>More free table tools</h2>
+    <div class="tools-grid">
+      <a class="tool-link" href="html-table-to-csv.html"><i>FREE TOOL</i><b>HTML Table to CSV</b><span>Convert a pasted HTML table to CSV — RFC 4180 quoting, UTF-8 BOM for Excel.</span></a>
+<a class="tool-link" href="html-table-to-markdown.html"><i>FREE TOOL</i><b>HTML Table to Markdown</b><span>Convert a pasted HTML table to a GitHub-flavoured Markdown table for Notion, Obsidian, GitHub or LLM prompts.</span></a>
+<a class="tool-link" href="html-table-to-json.html"><i>FREE TOOL</i><b>HTML Table to JSON</b><span>Convert a pasted HTML table to a JSON array of objects keyed by the header row.</span></a>
+<a class="tool-link" href="csv-to-markdown.html"><i>FREE TOOL</i><b>CSV to Markdown Table</b><span>Paste CSV, TSV or Excel-copied cells and get a clean Markdown table.</span></a>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <span>© 2026 GridToSheet · Free tools run 100% in your browser.</span>
+    <nav aria-label="Footer">
+      <a href="index.html">Home</a>
+      <a href="html-table-to-csv.html">HTML to CSV</a>
+      <a href="html-table-to-excel.html">HTML to Excel</a>
+      <a href="html-table-to-markdown.html">HTML to Markdown</a>
+      <a href="csv-to-markdown.html">CSV to Markdown</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="about.html">About</a>
+      <a href="https://github.com/2chil/GridToSheet" rel="noopener">GitHub</a>
+    </nav>
+  </div>
+</footer>
+<script src="assets/js/numbers.js"></script>
+<script src="assets/js/grid.js"></script>
+<script src="assets/vendor/xlsx.full.min.js"></script>
+<script src="assets/js/exporters.js"></script>
+<script src="assets/js/tableparse.js"></script>
+<script src="assets/js/tools.js"></script>
+</body>
+</html>

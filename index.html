@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>GridToSheet — Copy Any Web Table to Excel, CSV or Markdown (Chrome Extension)</title>
+<meta name="description" content="Chrome extension that copies any web table to Excel (.xlsx), Google Sheets, CSV or Markdown in one click. Free forever, 100% local, no account. Free in-browser table converters included." />
+<link rel="canonical" href="https://2chil.github.io/GridToSheet/" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta name="theme-color" content="#0a0f1f" />
+<meta property="og:site_name" content="GridToSheet" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="GridToSheet — Copy Any Web Table to Excel, CSV or Markdown (Chrome Extension)" />
+<meta property="og:description" content="Chrome extension that copies any web table to Excel (.xlsx), Google Sheets, CSV or Markdown in one click. Free forever, 100% local, no account. Free in-browser table converters included." />
+<meta property="og:url" content="https://2chil.github.io/GridToSheet/" />
+<meta property="og:image" content="https://2chil.github.io/GridToSheet/assets/og-image.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="GridToSheet — Copy Any Web Table to Excel, CSV or Markdown (Chrome Extension)" />
+<meta name="twitter:description" content="Chrome extension that copies any web table to Excel (.xlsx), Google Sheets, CSV or Markdown in one click. Free forever, 100% local, no account. Free in-browser table converters included." />
+<meta name="twitter:image" content="https://2chil.github.io/GridToSheet/assets/og-image.png" />
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="assets/style.css" />
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebSite",
+   "name": "GridToSheet",
+   "url": "https://2chil.github.io/GridToSheet/",
+   "description": "Copy any web table to Excel, Google Sheets, CSV or Markdown. Chrome extension and free in-browser table tools."
+  },
+  {
+   "@type": "SoftwareApplication",
+   "name": "GridToSheet",
+   "operatingSystem": "Chrome 127+, Edge, Brave",
+   "applicationCategory": "BrowserApplication",
+   "offers": [
+    {
+     "@type": "Offer",
+     "price": "0",
+     "priceCurrency": "USD"
+    },
+    {
+     "@type": "Offer",
+     "name": "GridToSheet Pro",
+     "price": "9",
+     "priceCurrency": "USD"
+    }
+   ],
+   "description": "Chrome extension that copies any web table to Excel, Google Sheets, CSV or Markdown, with a Pro .xlsx exporter.",
+   "url": "https://2chil.github.io/GridToSheet/"
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Is GridToSheet free?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. Copying to Excel / Google Sheets, CSV download and Markdown copy are free forever with unlimited rows. The optional Pro licence ($9 one-time, not a subscription) adds real .xlsx files, exporting every table on a page, scroll capture for lazy-loaded grids, column filters and per-site recipes."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does GridToSheet upload my tables?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. The extension reads the table on the tab where you click it and builds the clipboard text or file in memory inside your browser. The only network request the extension ever makes is the Gumroad licence check when you press Activate — and that sends only your licence key, never table data."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What permissions does the extension need?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "activeTab and scripting (to read the page only after you click the icon), contextMenus (one right-click menu entry), downloads (to save files you ask for) and storage (settings, licence key, recipes on your device). There is no <all_urls> host permission and no always-on content script."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Which tables can it capture?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Standard HTML <table> elements (including colspan and rowspan merged cells), ARIA grids with role=\"grid\" / role=\"table\" / role=\"treegrid\", and div-based or CSS grid layouts whose cells line up in columns."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does it handle numbers like 1,420 and 1.420,50?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. When writing .xlsx, GridToSheet reads numbers locale-aware: 1,420 becomes 1,420 (not 1.42), 1.420,50 becomes 1420.5, 12,5 % becomes 0.125 with a percentage format, and (450.00) becomes -450. Codes with leading zeros, long IDs, phone numbers and dates stay text."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does it work in Chrome, Edge, Brave?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "GridToSheet is a Manifest V3 Chrome extension and runs in Chrome 127+ and Chromium-based browsers such as Edge, Brave, Vivaldi and Whale that can install from the Chrome Web Store."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is my licence key safe?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The key is stored locally with chrome.storage.local and sent only to api.gumroad.com to verify the purchase. You can deactivate a device at any time from the popup."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="assets/favicon.svg" alt="" width="28" height="28">GridToSheet</a>
+    <nav class="site-nav" aria-label="Main">
+      <a class="nav-hide-m" href="index.html#features">Features</a>
+      <a class="nav-hide-m" href="index.html#pro">Pro</a>
+      <a href="index.html#tools">Free tools</a>
+      <a class="nav-hide-m" href="privacy.html">Privacy</a>
+      <a class="nav-hide-m" href="about.html">About</a>
+      <a class="nav-cta" href="index.html#install">Get the extension</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="kicker">Chrome extension · table → spreadsheet</span>
+        <h1>Copy any web table to <em>Excel, Sheets or Markdown</em>.</h1>
+        <p class="lead">GridToSheet finds the tables on the page you're viewing, highlights them on hover, and puts clean rows on your clipboard or in a file — in one click. Free forever, 100% local, no account.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#install">Get the Chrome extension</a>
+          <a class="btn" href="#tools">Try the free web tools</a>
+        </div>
+        <p class="micro">Free forever · Chrome 127+ · English · 한국어 · 日本語 · Español · Deutsch</p>
+        <div class="chips">
+          <span class="chip">HTML &lt;table&gt;</span><span class="chip">role="grid"</span><span class="chip">CSS / div grids</span><span class="chip green">No &lt;all_urls&gt;</span>
+        </div>
+      </div>
+      <div class="hero-card">
+        <img src="assets/hero.png" width="1280" height="800" alt="GridToSheet popup showing detected tables, a live preview and copy, CSV and .xlsx export buttons" loading="eager">
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="features">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>One click from web table to spreadsheet</h2>
+        <p>Built for analysts, researchers, students, marketers and anyone tired of copy-pasting tables and fixing broken columns.</p>
+      </div>
+      <div class="cards">
+        <div class="card"><h3>Any grid</h3><p>HTML tables, role=“grid” ARIA data grids and div/CSS layouts whose cells line up in columns. Merged col/row span is expanded so nothing shifts.</p></div><div class="card"><h3>Free forever</h3><p>Copy for Excel &amp; Google Sheets (TSV + rich HTML), Markdown copy and single-table CSV download — unlimited rows, no account.</p></div><div class="card"><h3>Pro .xlsx</h3><p>Real Excel workbooks with numeric cells, number formats ($ € %, accounting negatives), column widths and one sheet per table.</p></div><div class="card"><h3>Scroll capture</h3><p>Lazy-loaded and virtualized grids: GridToSheet scrolls the page or grid, stitches every loaded row and removes duplicates.</p></div><div class="card"><h3>Columns &amp; filter</h3><p>Pick the columns you need and keep only the rows that match a search — before exporting, not after.</p></div><div class="card"><h3>Site recipes</h3><p>Save the table, columns and filter for a site you use every week and it&#x27;s applied automatically next time.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="pro">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Free vs Pro</h2>
+        <p>The everyday export tools are free and unlimited. Pro is a single $9 payment — no subscription — for people who live in spreadsheets.</p>
+      </div>
+      <div class="table-wrap">
+        <table class="compare">
+          <thead><tr><th>Feature</th><th>Free</th><th>Pro — $9 lifetime</th></tr></thead>
+          <tbody>
+            <tr><td>Detect HTML tables, ARIA grids &amp; div grids</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+            <tr><td>Hover highlight &amp; pick-on-page selection</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+            <tr><td>Copy for Excel / Google Sheets (TSV + HTML)</td><td class="yes">✓ unlimited</td><td class="yes">✓</td></tr>
+            <tr><td>Copy Markdown table</td><td class="yes">✓ unlimited</td><td class="yes">✓</td></tr>
+            <tr><td>Download CSV (single table)</td><td class="yes">✓ unlimited</td><td class="yes">✓</td></tr>
+            <tr><td>Download real Excel <code>.xlsx</code> (numeric cells, number formats)</td><td class="no">—</td><td class="yes">✓</td></tr>
+            <tr><td>Export every table on the page into one workbook</td><td class="no">—</td><td class="yes">✓</td></tr>
+            <tr><td>Scroll capture for lazy-loaded &amp; virtualized grids</td><td class="no">—</td><td class="yes">✓</td></tr>
+            <tr><td>Pick columns &amp; filter rows before export</td><td class="no">—</td><td class="yes">✓</td></tr>
+            <tr><td>Per-site recipes</td><td class="no">—</td><td class="yes">✓</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="price-row">
+        <div class="price-card">
+          <h3>Free</h3>
+          <div class="amount">$0 <small>forever</small></div>
+          <ul><li>Unlimited clipboard copy, CSV &amp; Markdown</li><li>No account, no row limits</li><li>Everything runs in your browser</li></ul>
+        </div>
+        <div class="price-card pro">
+          <h3>Pro <span class="chip" style="vertical-align:middle">LIFETIME</span></h3>
+          <div class="amount">$9 <small>one-time payment</small></div>
+          <ul><li>Real <code>.xlsx</code>, multi-sheet export, scroll capture</li><li>Column filters &amp; per-site recipes</li><li>Licence key delivered by Gumroad</li></ul>
+          <p style="margin:16px 0 0"><a class="btn btn-primary" href="https://2chil.gumroad.com/l/gridtosheet-pro" target="_blank" rel="noopener">Get Pro on Gumroad</a></p>
+        </div>
+      </div>
+      <p class="micro">Pro is sold through Gumroad. The extension verifies your licence key with Gumroad and stores it on your device — nothing else is sent.</p>
+    </div>
+  </section>
+
+  <section class="section" id="tools">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Free web tools — no install needed</h2>
+        <p>Paste a table you copied from any page and convert it right here. Every tool runs entirely in your browser: nothing is uploaded, no account, no limits.</p>
+      </div>
+      <div class="tools-grid">
+        <a class="tool-link" href="html-table-to-csv.html"><i>FREE TOOL</i><b>HTML Table to CSV</b><span>Convert a pasted HTML table to CSV — RFC 4180 quoting, UTF-8 BOM for Excel.</span></a><a class="tool-link" href="html-table-to-excel.html"><i>FREE TOOL</i><b>HTML Table to Excel (.xlsx)</b><span>Turn a pasted HTML table into a real Excel workbook with numeric cells and number formats.</span></a><a class="tool-link" href="html-table-to-markdown.html"><i>FREE TOOL</i><b>HTML Table to Markdown</b><span>Convert a pasted HTML table to a GitHub-flavoured Markdown table for Notion, Obsidian, GitHub or LLM prompts.</span></a><a class="tool-link" href="html-table-to-json.html"><i>FREE TOOL</i><b>HTML Table to JSON</b><span>Convert a pasted HTML table to a JSON array of objects keyed by the header row.</span></a><a class="tool-link" href="csv-to-markdown.html"><i>FREE TOOL</i><b>CSV to Markdown Table</b><span>Paste CSV, TSV or Excel-copied cells and get a clean Markdown table.</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="install">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Install the Chrome extension</h2>
+        <p>Manifest V3 · Chrome 127+ (also works in Edge, Brave, Vivaldi and Whale).</p>
+      </div>
+      <div class="steps">
+        <div class="step"><h3>Get GridToSheet</h3><p>Install from the Chrome Web Store (listing in review — the button below switches to the store link as soon as it is approved), or download the <code>.zip</code> from the <a href="https://github.com/2chil/GridToSheet" rel="noopener">GitHub repository</a>.</p></div>
+        <div class="step"><h3>Open chrome://extensions</h3><p>Turn on <strong>Developer mode</strong> (top right), click <strong>Load unpacked</strong> and choose the unzipped folder.</p></div>
+        <div class="step"><h3>Click the icon on any page</h3><p>Pick a table, preview it, then copy or download. No sign-in, no configuration.</p></div>
+      </div>
+      <div class="hero-actions" style="margin-top:22px">
+        <a class="btn btn-primary" href="#install" id="storeLink" data-store-link>Chrome Web Store — pending review</a>
+        <a class="btn" href="https://github.com/2chil/GridToSheet" target="_blank" rel="noopener">Source &amp; .zip on GitHub</a>
+      </div>
+      <!-- When the Chrome Web Store listing is approved, replace the #storeLink href above with:
+           https://chromewebstore.google.com/detail/<slug>/<extension-id>   and its label with "Add to Chrome — it's free". -->
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="callout">
+        <h2 style="margin-top:0">Private by design</h2>
+        <p>The extension asks for five small permissions — <code>activeTab</code>, <code>scripting</code>, <code>downloads</code>, <code>contextMenus</code>, <code>storage</code> — and no host permissions at all. There is no <code>&lt;all_urls&gt;</code>, no background scraping, no analytics and no account. <a href="privacy.html">Read the privacy policy</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap" style="max-width:820px">
+      <h2>Frequently asked questions</h2>
+      <div class="faq">
+<details><summary>Is GridToSheet free?</summary><p>Yes. Copying to Excel / Google Sheets, CSV download and Markdown copy are free forever with unlimited rows. The optional Pro licence ($9 one-time, not a subscription) adds real .xlsx files, exporting every table on a page, scroll capture for lazy-loaded grids, column filters and per-site recipes.</p></details>
+<details><summary>Does GridToSheet upload my tables?</summary><p>No. The extension reads the table on the tab where you click it and builds the clipboard text or file in memory inside your browser. The only network request the extension ever makes is the Gumroad licence check when you press Activate — and that sends only your licence key, never table data.</p></details>
+<details><summary>What permissions does the extension need?</summary><p>activeTab and scripting (to read the page only after you click the icon), contextMenus (one right-click menu entry), downloads (to save files you ask for) and storage (settings, licence key, recipes on your device). There is no &lt;all_urls&gt; host permission and no always-on content script.</p></details>
+<details><summary>Which tables can it capture?</summary><p>Standard HTML &lt;table&gt; elements (including colspan and rowspan merged cells), ARIA grids with role=&quot;grid&quot; / role=&quot;table&quot; / role=&quot;treegrid&quot;, and div-based or CSS grid layouts whose cells line up in columns.</p></details>
+<details><summary>Does it handle numbers like 1,420 and 1.420,50?</summary><p>Yes. When writing .xlsx, GridToSheet reads numbers locale-aware: 1,420 becomes 1,420 (not 1.42), 1.420,50 becomes 1420.5, 12,5 % becomes 0.125 with a percentage format, and (450.00) becomes -450. Codes with leading zeros, long IDs, phone numbers and dates stay text.</p></details>
+<details><summary>Does it work in Chrome, Edge, Brave?</summary><p>GridToSheet is a Manifest V3 Chrome extension and runs in Chrome 127+ and Chromium-based browsers such as Edge, Brave, Vivaldi and Whale that can install from the Chrome Web Store.</p></details>
+<details><summary>Is my licence key safe?</summary><p>The key is stored locally with chrome.storage.local and sent only to api.gumroad.com to verify the purchase. You can deactivate a device at any time from the popup.</p></details>
+</div>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <span>© 2026 GridToSheet · Free tools run 100% in your browser.</span>
+    <nav aria-label="Footer">
+      <a href="index.html">Home</a>
+      <a href="html-table-to-csv.html">HTML to CSV</a>
+      <a href="html-table-to-excel.html">HTML to Excel</a>
+      <a href="html-table-to-markdown.html">HTML to Markdown</a>
+      <a href="csv-to-markdown.html">CSV to Markdown</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="about.html">About</a>
+      <a href="https://github.com/2chil/GridToSheet" rel="noopener">GitHub</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>
