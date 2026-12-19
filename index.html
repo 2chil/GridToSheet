@@ -33,7 +33,7 @@
   {
    "@type": "SoftwareApplication",
    "name": "GridToSheet",
-   "operatingSystem": "Chrome 127+, Edge, Brave",
+   "operatingSystem": "Chrome 127+ (desktop)",
    "applicationCategory": "BrowserApplication",
    "offers": [
     {
@@ -96,10 +96,10 @@
     },
     {
      "@type": "Question",
-     "name": "Does it work in Chrome, Edge, Brave?",
+     "name": "Does it work in Chrome, Edge or Brave?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "GridToSheet is a Manifest V3 Chrome extension and runs in Chrome 127+ and Chromium-based browsers such as Edge, Brave, Vivaldi and Whale that can install from the Chrome Web Store."
+      "text": "GridToSheet is a Manifest V3 Chrome extension, built and tested for Chrome 127+ on desktop. Other Chromium-based browsers such as Edge or Brave are not officially tested or supported."
      }
     },
     {
@@ -221,16 +221,16 @@
     <div class="wrap">
       <div class="section-head">
         <h2>Install the Chrome extension</h2>
-        <p>Manifest V3 · Chrome 127+ (also works in Edge, Brave, Vivaldi and Whale).</p>
+        <p>Manifest V3 · Chrome 127+ on desktop.</p>
       </div>
       <div class="steps">
-        <div class="step"><h3>Get GridToSheet</h3><p>Install directly from the <a href="https://chromewebstore.google.com/detail/gridtosheet-%E2%80%94-table-to-ex/plhfihklblemojiialkkobopfialdbpc" target="_blank" rel="noopener">Chrome Web Store</a>, or download the <code>.zip</code> from the <a href="https://github.com/2chil/GridToSheet" rel="noopener">GitHub repository</a> and load it unpacked.</p></div>
-        <div class="step"><h3>Open chrome://extensions</h3><p>Turn on <strong>Developer mode</strong> (top right), click <strong>Load unpacked</strong> and choose the unzipped folder.</p></div>
+        <div class="step"><h3>Get GridToSheet</h3><p>Install GridToSheet from the <a href="https://chromewebstore.google.com/detail/gridtosheet-%E2%80%94-table-to-ex/plhfihklblemojiialkkobopfialdbpc" target="_blank" rel="noopener">Chrome Web Store</a>.</p></div>
+        <div class="step"><h3>Pin it to the toolbar</h3><p>Click the puzzle-piece <strong>Extensions</strong> menu in Chrome and pin GridToSheet so its icon is always visible.</p></div>
         <div class="step"><h3>Click the icon on any page</h3><p>Pick a table, preview it, then copy or download. No sign-in, no configuration.</p></div>
       </div>
       <div class="hero-actions" style="margin-top:22px">
         <a class="btn btn-primary" href="https://chromewebstore.google.com/detail/gridtosheet-%E2%80%94-table-to-ex/plhfihklblemojiialkkobopfialdbpc" id="storeLink" data-store-link target="_blank" rel="noopener">Add to Chrome — it's free</a>
-        <a class="btn" href="https://github.com/2chil/GridToSheet" target="_blank" rel="noopener">Source &amp; .zip on GitHub</a>
+        <a class="btn" href="#tools">Try the free web tools</a>
       </div>
     </div>
   </section>
@@ -253,7 +253,7 @@
 <details><summary>What permissions does the extension need?</summary><p>activeTab and scripting (to read the page only after you click the icon), contextMenus (one right-click menu entry), downloads (to save files you ask for) and storage (settings, licence key, recipes on your device). There is no &lt;all_urls&gt; host permission and no always-on content script.</p></details>
 <details><summary>Which tables can it capture?</summary><p>Standard HTML &lt;table&gt; elements (including colspan and rowspan merged cells), ARIA grids with role=&quot;grid&quot; / role=&quot;table&quot; / role=&quot;treegrid&quot;, and div-based or CSS grid layouts whose cells line up in columns.</p></details>
 <details><summary>Does it handle numbers like 1,420 and 1.420,50?</summary><p>Yes. When writing .xlsx, GridToSheet reads numbers locale-aware: 1,420 becomes 1,420 (not 1.42), 1.420,50 becomes 1420.5, 12,5 % becomes 0.125 with a percentage format, and (450.00) becomes -450. Codes with leading zeros, long IDs, phone numbers and dates stay text.</p></details>
-<details><summary>Does it work in Chrome, Edge, Brave?</summary><p>GridToSheet is a Manifest V3 Chrome extension and runs in Chrome 127+ and Chromium-based browsers such as Edge, Brave, Vivaldi and Whale that can install from the Chrome Web Store.</p></details>
+<details><summary>Does it work in Chrome, Edge or Brave?</summary><p>GridToSheet is a Manifest V3 Chrome extension, built and tested for Chrome 127+ on desktop. Other Chromium-based browsers such as Edge or Brave are not officially tested or supported.</p></details>
 <details><summary>Is my licence key safe?</summary><p>The key is stored locally with chrome.storage.local and sent only to api.gumroad.com to verify the purchase. You can deactivate a device at any time from the popup.</p></details>
 </div>
     </div>
