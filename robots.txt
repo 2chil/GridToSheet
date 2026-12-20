@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://2chil.github.io/GridToSheet/sitemap.xml
+Sitemap: https://gridtosheet.runlocaltools.com/sitemap.xml
