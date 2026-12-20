@@ -21,6 +21,11 @@
 
   const locale = function () { return (navigator.language || 'en').toLowerCase().slice(0, 2); };
 
+  function track(name, params) {
+    if (typeof window.gtag !== 'function') return;
+    try { window.gtag('event', name, params || {}); } catch (err) { /* analytics must never break the page */ }
+  }
+
   function stamp() {
     const d = new Date();
     const p = function (n) { return String(n).padStart(2, '0'); };
@@ -198,6 +203,7 @@
       document.body.appendChild(a); a.click(); a.remove();
       setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
       setStatus('Saved ' + name + ' to your downloads.', 'ok');
+      track('tool_download', { tool: tool, format: cfg.download.ext, rows: t.rows, cols: t.cols });
     });
     actionsEl.appendChild(dl);
 
@@ -228,6 +234,7 @@
           }
         }
         setStatus(ok ? 'Copied to your clipboard.' : 'Could not access the clipboard — use the download button instead.', ok ? 'ok' : 'err');
+        track('tool_copy', { tool: tool, format: cfg.download.ext, rows: t.rows, cols: t.cols, success: ok });
       });
       actionsEl.appendChild(cp);
     }

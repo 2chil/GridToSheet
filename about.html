@@ -3,6 +3,26 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
+<!-- Google Consent Mode v2 + Google tag (gtag.js) -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('consent', 'default', {
+    ad_storage: 'denied',
+    ad_user_data: 'denied',
+    ad_personalization: 'denied',
+    analytics_storage: 'denied',
+    wait_for_update: 500
+  });
+  try {
+    if (localStorage.getItem('gts_consent') === 'granted') {
+      gtag('consent', 'update', { analytics_storage: 'granted' });
+    }
+  } catch (e) {}
+  gtag('js', new Date());
+  gtag('config', 'G-RKMNZ6RER8');
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-RKMNZ6RER8"></script>
 <title>About GridToSheet — Web Table to Excel, CSV &amp; Markdown</title>
 <meta name="description" content="About GridToSheet: a Manifest V3 Chrome extension and free in-browser tools that copy web tables to Excel, Google Sheets, CSV, Markdown and JSON — fully local." />
 <link rel="canonical" href="https://2chil.github.io/GridToSheet/about.html" />
@@ -80,10 +100,13 @@
       <a href="html-table-to-markdown.html">HTML to Markdown</a>
       <a href="csv-to-markdown.html">CSV to Markdown</a>
       <a href="privacy.html">Privacy</a>
+      <button type="button" class="link-btn" data-cookie-settings>Cookie settings</button>
       <a href="about.html">About</a>
       <a href="https://github.com/2chil/GridToSheet" rel="noopener">GitHub</a>
     </nav>
   </div>
 </footer>
+<script src="assets/js/analytics.js" defer></script>
+<script src="assets/consent.js" defer></script>
 </body>
 </html>

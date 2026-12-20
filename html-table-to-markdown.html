@@ -3,6 +3,26 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
+<!-- Google Consent Mode v2 + Google tag (gtag.js) -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('consent', 'default', {
+    ad_storage: 'denied',
+    ad_user_data: 'denied',
+    ad_personalization: 'denied',
+    analytics_storage: 'denied',
+    wait_for_update: 500
+  });
+  try {
+    if (localStorage.getItem('gts_consent') === 'granted') {
+      gtag('consent', 'update', { analytics_storage: 'granted' });
+    }
+  } catch (e) {}
+  gtag('js', new Date());
+  gtag('config', 'G-RKMNZ6RER8');
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-RKMNZ6RER8"></script>
 <title>HTML Table to Markdown Converter — Free, Copy or Download</title>
 <meta name="description" content="Convert a pasted HTML table to a clean GitHub-flavoured Markdown table. Multi-row headers merged, numeric columns right-aligned, pipes escaped. Free and local." />
 <link rel="canonical" href="https://2chil.github.io/GridToSheet/html-table-to-markdown.html" />
@@ -128,7 +148,7 @@
     </div>
 
     <div class="tool-notes">
-      <div><b>Nothing is uploaded</b>The conversion runs in this tab with JavaScript. No server, no account, no analytics.</div>
+      <div><b>Nothing is uploaded</b>The conversion runs in this tab with JavaScript. No server, no account, no upload — only optional, consent-based page analytics (see <a href="privacy.html#cookies">Privacy</a>).</div>
       <div><b>Works offline</b>Save the page and use it without a network connection — all code and libraries are local.</div>
       <div><b>Merged cells handled</b>Colspan and rowspan are expanded so every column stays aligned.</div>
     </div>
@@ -189,11 +209,14 @@
       <a href="html-table-to-markdown.html">HTML to Markdown</a>
       <a href="csv-to-markdown.html">CSV to Markdown</a>
       <a href="privacy.html">Privacy</a>
+      <button type="button" class="link-btn" data-cookie-settings>Cookie settings</button>
       <a href="about.html">About</a>
       <a href="https://github.com/2chil/GridToSheet" rel="noopener">GitHub</a>
     </nav>
   </div>
 </footer>
+<script src="assets/js/analytics.js" defer></script>
+<script src="assets/consent.js" defer></script>
 <script src="assets/js/numbers.js"></script>
 <script src="assets/js/grid.js"></script>
 <script src="assets/js/tableparse.js"></script>

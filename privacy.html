@@ -3,20 +3,40 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
+<!-- Google Consent Mode v2 + Google tag (gtag.js) -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('consent', 'default', {
+    ad_storage: 'denied',
+    ad_user_data: 'denied',
+    ad_personalization: 'denied',
+    analytics_storage: 'denied',
+    wait_for_update: 500
+  });
+  try {
+    if (localStorage.getItem('gts_consent') === 'granted') {
+      gtag('consent', 'update', { analytics_storage: 'granted' });
+    }
+  } catch (e) {}
+  gtag('js', new Date());
+  gtag('config', 'G-RKMNZ6RER8');
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-RKMNZ6RER8"></script>
 <title>Privacy Policy — GridToSheet</title>
-<meta name="description" content="GridToSheet privacy policy: no data collection, local-only table processing, five small permissions, Gumroad licence verification only on Pro activation." />
+<meta name="description" content="GridToSheet privacy policy: local-only table processing, five small permissions, Gumroad licence verification only on Pro activation, and optional consent-based Google Analytics on the website." />
 <link rel="canonical" href="https://2chil.github.io/GridToSheet/privacy.html" />
 <meta name="robots" content="index, follow, max-image-preview:large" />
 <meta name="theme-color" content="#0a0f1f" />
 <meta property="og:site_name" content="GridToSheet" />
 <meta property="og:type" content="website" />
 <meta property="og:title" content="Privacy Policy — GridToSheet" />
-<meta property="og:description" content="GridToSheet privacy policy: no data collection, local-only table processing, five small permissions, Gumroad licence verification only on Pro activation." />
+<meta property="og:description" content="GridToSheet privacy policy: local-only table processing, five small permissions, Gumroad licence verification only on Pro activation, and optional consent-based Google Analytics on the website." />
 <meta property="og:url" content="https://2chil.github.io/GridToSheet/privacy.html" />
 <meta property="og:image" content="https://2chil.github.io/GridToSheet/assets/og-image.png" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Privacy Policy — GridToSheet" />
-<meta name="twitter:description" content="GridToSheet privacy policy: no data collection, local-only table processing, five small permissions, Gumroad licence verification only on Pro activation." />
+<meta name="twitter:description" content="GridToSheet privacy policy: local-only table processing, five small permissions, Gumroad licence verification only on Pro activation, and optional consent-based Google Analytics on the website." />
 <meta name="twitter:image" content="https://2chil.github.io/GridToSheet/assets/og-image.png" />
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
 <link rel="stylesheet" href="assets/style.css" />
@@ -40,9 +60,9 @@
   <div class="prose">
     <span class="kicker">Privacy policy</span>
     <h1>GridToSheet Privacy Policy</h1>
-    <p class="updated">Last updated: 19 December 2026 · Applies to the GridToSheet Chrome extension (v1.0.0) and the website at 2chil.github.io/GridToSheet</p>
+    <p class="updated">Last updated: 21 December 2026 · Applies to the GridToSheet Chrome extension (v1.0.0) and the website at 2chil.github.io/GridToSheet</p>
 
-    <div class="note"><strong>In one sentence:</strong> GridToSheet does not collect, store or transmit your tables, browsing history or personal information. Everything happens on your device. The only network request the extension can make is a licence check with Gumroad when you choose to activate Pro.</div>
+    <div class="note"><strong>In one sentence:</strong> GridToSheet does not collect, store or transmit your tables, browsing history or personal information. Everything happens on your device. The only network request the extension can make is a licence check with Gumroad when you choose to activate Pro. The website uses Google Analytics only if you accept the cookie banner (section 6).</div>
 
     <h2>1. What the extension does with your data</h2>
     <ul>
@@ -54,7 +74,7 @@
 
     <h2>2. What the extension does NOT do</h2>
     <ul>
-      <li>No analytics, telemetry, crash reporting, advertising or fingerprinting.</li>
+      <li>No analytics, telemetry, crash reporting, advertising or fingerprinting inside the extension.</li>
       <li>No account, sign-up or login.</li>
       <li>No access to pages you have not explicitly invoked the extension on. The extension declares no host permissions (<code>&lt;all_urls&gt;</code> is not used) and has no always-on content script.</li>
       <li>No selling, renting or sharing of personal information with anyone.</li>
@@ -74,18 +94,26 @@
     <p>GridToSheet Pro is sold through <a href="https://gumroad.com" rel="noopener" target="_blank">Gumroad</a>. When you paste a licence key into the popup and press <strong>Activate</strong>, the extension sends that licence key and the product identifier to <code>api.gumroad.com</code> to confirm the purchase. The response is used only to enable Pro features on your device. Table data, page content and browsing history are never included. The key is re-checked periodically (at most about every 14 days) to keep Pro active; you can stop this by choosing Deactivate. Gumroad's handling of the request is covered by the <a href="https://gumroad.com/privacy" rel="noopener" target="_blank">Gumroad privacy policy</a>.</p>
 
     <h2>5. The website and free web tools</h2>
-    <p>The website at <a href="https://2chil.github.io/GridToSheet/">2chil.github.io/GridToSheet</a> is a static site hosted on GitHub Pages. It sets no cookies, runs no analytics and loads no third-party scripts or fonts. The free table converters (<a href="html-table-to-csv.html">HTML table to CSV</a>, <a href="html-table-to-excel.html">HTML table to Excel</a>, <a href="html-table-to-markdown.html">HTML table to Markdown</a>, <a href="html-table-to-json.html">HTML table to JSON</a>, <a href="csv-to-markdown.html">CSV to Markdown</a>) run entirely in your browser: pasted or dropped content stays in the tab and is never uploaded. The clipboard is read only when you press “Paste from clipboard”. Like any static site, the hosting provider (GitHub) may keep standard server logs such as IP address and request time; see the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener" target="_blank">GitHub Privacy Statement</a>.</p>
+    <p>The website at <a href="https://2chil.github.io/GridToSheet/">2chil.github.io/GridToSheet</a> is a static site hosted on GitHub Pages. The pages load Google's tag (<code>googletagmanager.com/gtag/js</code>) for Google Analytics 4 (measurement ID <code>G-RKMNZ6RER8</code>) under Google Consent Mode v2 as described in section 6; no other third-party scripts or fonts are loaded. The free table converters (<a href="html-table-to-csv.html">HTML table to CSV</a>, <a href="html-table-to-excel.html">HTML table to Excel</a>, <a href="html-table-to-markdown.html">HTML table to Markdown</a>, <a href="html-table-to-json.html">HTML table to JSON</a>, <a href="csv-to-markdown.html">CSV to Markdown</a>) run entirely in your browser: pasted or dropped content stays in the tab and is never uploaded. The clipboard is read only when you press “Paste from clipboard”. Like any static site, the hosting provider (GitHub) may keep standard server logs such as IP address and request time; see the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener" target="_blank">GitHub Privacy Statement</a>.</p>
 
-    <h2>6. Third-party code</h2>
+    <h2 id="cookies">6. Cookies, analytics and consent</h2>
+    <p>GridToSheet uses Google Consent Mode v2. Before any Google tag runs, the page sets advertising and analytics storage to <code>denied</code>. A cookie banner at the bottom of the page lets you choose:</p>
+    <ul>
+      <li><strong>Accept</strong> — analytics storage is updated to <code>granted</code> and Google Analytics 4 counts visits and basic usage events (page views, tool downloads and copies, extension and Pro link clicks) for measurement ID <code>G-RKMNZ6RER8</code>.</li>
+      <li><strong>Decline</strong> — analytics storage stays <code>denied</code>; Google receives only cookieless aggregated pings and no analytics cookie is stored.</li>
+    </ul>
+    <p>Your choice is saved in <code>localStorage</code> under <code>gts_consent</code>. You can change it at any time with the <strong>Cookie settings</strong> button in the footer. Advertising signals (<code>ad_storage</code>, <code>ad_user_data</code>, <code>ad_personalization</code>) remain denied and GridToSheet shows no ads. Analytics events never include table data, pasted text, filenames or the contents of your clipboard, and blocking analytics does not change how the tools or the extension work. Google's handling of analytics data is covered by the <a href="https://policies.google.com/privacy" rel="noopener" target="_blank">Google Privacy Policy</a>.</p>
+
+    <h2>7. Third-party code</h2>
     <p>The extension and website bundle <a href="https://sheetjs.com" rel="noopener" target="_blank">SheetJS Community Edition</a> (Apache-2.0 licence) locally to write and read .xlsx files. It is included in the package — no remote code is loaded or executed, in line with the Chrome Web Store's Manifest V3 policy.</p>
 
-    <h2>7. Children's privacy</h2>
+    <h2>8. Children's privacy</h2>
     <p>GridToSheet is a general-purpose productivity tool and is not directed at children. We do not knowingly collect information from anyone, including children.</p>
 
-    <h2>8. Changes to this policy</h2>
+    <h2>9. Changes to this policy</h2>
     <p>If this policy changes, the new version will be posted on this page with an updated date. Material changes will also be reflected in the extension's store listing.</p>
 
-    <h2>9. Contact</h2>
+    <h2>10. Contact</h2>
     <p>Questions about privacy or the extension? Open an issue at <a href="https://github.com/2chil/GridToSheet/issues" rel="noopener" target="_blank">github.com/2chil/GridToSheet/issues</a> or email <a href="mailto:pook11196@gmail.com">pook11196@gmail.com</a>.</p>
 
     <h2>Chrome Web Store Disclosure (developer declaration)</h2>
@@ -102,10 +130,13 @@
       <a href="html-table-to-markdown.html">HTML to Markdown</a>
       <a href="csv-to-markdown.html">CSV to Markdown</a>
       <a href="privacy.html">Privacy</a>
+      <button type="button" class="link-btn" data-cookie-settings>Cookie settings</button>
       <a href="about.html">About</a>
       <a href="https://github.com/2chil/GridToSheet" rel="noopener">GitHub</a>
     </nav>
   </div>
 </footer>
+<script src="assets/js/analytics.js" defer></script>
+<script src="assets/consent.js" defer></script>
 </body>
 </html>
