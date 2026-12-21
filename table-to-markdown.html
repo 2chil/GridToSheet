@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<!-- Google Consent Mode v2 + Google tag (gtag.js) -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('consent', 'default', {
+    ad_storage: 'denied',
+    ad_user_data: 'denied',
+    ad_personalization: 'denied',
+    analytics_storage: 'denied',
+    wait_for_update: 500
+  });
+  try {
+    if (localStorage.getItem('gts_consent') === 'granted') {
+      gtag('consent', 'update', { analytics_storage: 'granted' });
+    }
+  } catch (e) {}
+  gtag('js', new Date());
+  gtag('config', 'G-RKMNZ6RER8');
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-RKMNZ6RER8"></script>
+<title>Table to Markdown Converter — Paste Any Table, Get Markdown</title>
+<meta name="description" content="Convert a table from a website, Excel, Google Sheets or CSV into a clean GitHub-flavoured Markdown table. Free, in-browser, no upload." />
+<link rel="canonical" href="https://gridtosheet.runlocaltools.com/table-to-markdown.html" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta name="theme-color" content="#0a0f1f" />
+<meta property="og:site_name" content="GridToSheet" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Table to Markdown Converter — Paste Any Table, Get Markdown" />
+<meta property="og:description" content="Convert a table from a website, Excel, Google Sheets or CSV into a clean GitHub-flavoured Markdown table. Free, in-browser, no upload." />
+<meta property="og:url" content="https://gridtosheet.runlocaltools.com/table-to-markdown.html" />
+<meta property="og:image" content="https://gridtosheet.runlocaltools.com/assets/og-image.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Table to Markdown Converter — Paste Any Table, Get Markdown" />
+<meta name="twitter:description" content="Convert a table from a website, Excel, Google Sheets or CSV into a clean GitHub-flavoured Markdown table. Free, in-browser, no upload." />
+<meta name="twitter:image" content="https://gridtosheet.runlocaltools.com/assets/og-image.png" />
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="assets/style.css" />
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebApplication",
+   "name": "Table to Markdown",
+   "url": "https://gridtosheet.runlocaltools.com/table-to-markdown.html",
+   "applicationCategory": "UtilitiesApplication",
+   "operatingSystem": "Any browser",
+   "isAccessibleForFree": true,
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   },
+   "description": "Convert a table from a website, Excel, Google Sheets or CSV into a clean GitHub-flavoured Markdown table. Free, in-browser, no upload."
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "GridToSheet",
+     "item": "https://gridtosheet.runlocaltools.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Table to Markdown",
+     "item": "https://gridtosheet.runlocaltools.com/table-to-markdown.html"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "What table formats can I paste?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "A table selected on a web page (HTML), cells copied from Excel or Google Sheets (tab-separated), CSV text, or an existing Markdown pipe table. The input type is detected automatically."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does it work for GitHub READMEs, Notion and Obsidian?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes — the output is a standard GitHub-flavoured Markdown pipe table, which GitHub, GitLab, Notion, Obsidian, Discord and most AI chat interfaces render as a table."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How are merged headers handled?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Multi-row headers are combined into one label per column (for example 2025 / Q1), because Markdown has a single header row."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is my table uploaded?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No — everything runs in your browser."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body data-tool="markdown">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="assets/favicon.svg" alt="" width="28" height="28">GridToSheet</a>
+    <nav class="site-nav" aria-label="Main">
+      <a class="nav-hide-m" href="index.html#features">Features</a>
+      <a class="nav-hide-m" href="index.html#pro">Pro</a>
+      <a href="index.html#tools">Free tools</a>
+      <a class="nav-hide-m" href="privacy.html">Privacy</a>
+      <a class="nav-hide-m" href="about.html">About</a>
+      <a class="nav-cta" href="index.html#install">Get the extension</a>
+    </nav>
+  </div>
+</header>
+<main id="main" class="wrap tool-page">
+  <p class="breadcrumb"><a href="index.html">Home</a> / <a href="index.html#tools">Free tools</a> / Table to Markdown</p>
+  <span class="kicker">Free web tool · runs in your browser</span>
+  <h1>Table to Markdown Converter</h1>
+  <p class="lead">Paste a table from a web page, Excel, Google Sheets or CSV and get a clean Markdown table — ready for GitHub, Notion, Obsidian, a README or an AI prompt.</p>
+
+  <section class="tool" aria-label="Table to Markdown converter">
+    <div class="drop-zone" id="dropZone">
+      <textarea id="toolInput" spellcheck="false" aria-label="Paste a table here" placeholder="Paste a table from a web page, Excel or Google Sheets here…"></textarea>
+    </div>
+    <div class="tool-actions">
+      <button type="button" class="btn btn-primary" id="toolPasteBtn">Paste from clipboard</button>
+      <label class="btn btn-ghost">Choose file…<input type="file" id="toolFile" accept=".html,.htm,.txt,.csv,.tsv,.md" hidden></label>
+      <button type="button" class="btn btn-ghost" id="toolClearBtn">Clear</button>
+    </div>
+    <p class="status" id="toolStatus" role="status" aria-live="polite"></p>
+    <div id="tablePicker" class="tool-actions" hidden></div>
+
+    <div id="previewWrap" hidden>
+      <p class="preview-meta" id="previewMeta"></p>
+      <div class="preview-scroll"><table class="data-preview" id="previewTable"></table></div>
+      <div class="result-actions" id="resultActions"></div>
+    </div>
+
+    <div class="tool-notes">
+      <div><b>Nothing is uploaded</b>The conversion runs in this tab with JavaScript. No server, no account, no upload — only optional, consent-based page analytics (see <a href="privacy.html#cookies">Privacy</a>).</div>
+      <div><b>Works offline</b>Save the page and use it without a network connection — all code and libraries are local.</div>
+      <div><b>Merged cells handled</b>Colspan and rowspan are expanded so every column stays aligned.</div>
+    </div>
+  </section>
+
+  
+
+  <div class="prose">
+    <h2>How to convert a table to Markdown</h2>
+    <ol>
+      <li><strong>Copy the table</strong> from the website, Excel or Google Sheets (<code>Ctrl+C</code> / ⌘C).</li>
+      <li><strong>Paste</strong> it into the box above — HTML tables and tab-separated cells are both detected.</li>
+      <li>Press <strong>Copy Markdown</strong> or <strong>Download Markdown</strong> and paste it into your document.</li>
+    </ol>
+
+    <h2>What this converter handles</h2>
+    <ul>
+      <li>HTML tables copied from websites, with multi-row headers merged into single labels such as <code>2025 / Q1</code>.</li>
+      <li>Cells copied from Excel or Google Sheets (tab-separated) — the first row becomes the Markdown header.</li>
+      <li>CSV and already-Markdown pipe tables are accepted too.</li>
+      <li>Pipes inside cells escaped as <code>\|</code> and line breaks turned into <code>&lt;br&gt;</code>.</li>
+      <li>Numeric columns right-aligned (<code>---:</code>) automatically.</li>
+    </ul>
+
+    <h2>Good to know</h2>
+    <p>Markdown tables cannot hold merged cells or multiple header rows, so those are flattened — no data is dropped.</p>
+<p>Works well for LLM prompts: the table stays compact and readable in plain text.</p>
+<p>Need HTML source instead? Try <a href="html-table-to-markdown.html">HTML table to Markdown</a>. Converting the other way? <a href="csv-to-markdown.html">CSV to Markdown</a>.</p>
+
+    <h2>Frequently asked questions</h2>
+    <div class="faq">
+<details><summary>What table formats can I paste?</summary><p>A table selected on a web page (HTML), cells copied from Excel or Google Sheets (tab-separated), CSV text, or an existing Markdown pipe table. The input type is detected automatically.</p></details>
+<details><summary>Does it work for GitHub READMEs, Notion and Obsidian?</summary><p>Yes — the output is a standard GitHub-flavoured Markdown pipe table, which GitHub, GitLab, Notion, Obsidian, Discord and most AI chat interfaces render as a table.</p></details>
+<details><summary>How are merged headers handled?</summary><p>Multi-row headers are combined into one label per column (for example 2025 / Q1), because Markdown has a single header row.</p></details>
+<details><summary>Is my table uploaded?</summary><p>No — everything runs in your browser.</p></details>
+</div>
+
+    <div class="callout">
+      <p><strong>Doing this every day?</strong> The GridToSheet Chrome extension does the same thing with one click on any page — it detects HTML tables, ARIA grids and div-based data grids, highlights them on hover and copies straight to Excel, Google Sheets, CSV or Markdown. Free forever; Pro adds real <code>.xlsx</code>, multi-table export, scroll capture and column filters.</p>
+      <p><a href="index.html#install">Get the extension</a> · <a href="index.html#tools">More free tools</a></p>
+    </div>
+  </div>
+
+  <section class="related">
+    <h2>More free table tools</h2>
+    <div class="tools-grid">
+      <a class="tool-link" href="html-table-to-csv.html"><i>FREE TOOL</i><b>HTML Table to CSV</b><span>Convert a pasted HTML table to CSV — RFC 4180 quoting, UTF-8 BOM for Excel.</span></a>
+<a class="tool-link" href="html-table-to-excel.html"><i>FREE TOOL</i><b>HTML Table to Excel (.xlsx)</b><span>Turn a pasted HTML table into a real Excel workbook with numeric cells and number formats.</span></a>
+<a class="tool-link" href="html-table-to-markdown.html"><i>FREE TOOL</i><b>HTML Table to Markdown</b><span>Convert a pasted HTML table to a GitHub-flavoured Markdown table for Notion, Obsidian, GitHub or LLM prompts.</span></a>
+<a class="tool-link" href="html-table-to-json.html"><i>FREE TOOL</i><b>HTML Table to JSON</b><span>Convert a pasted HTML table to a JSON array of objects keyed by the header row.</span></a>
+<a class="tool-link" href="csv-to-markdown.html"><i>FREE TOOL</i><b>CSV to Markdown Table</b><span>Paste CSV, TSV or Excel-copied cells and get a clean Markdown table.</span></a>
+    </div>
+  </section>
+
+  <section class="related">
+    <h2>Table guides</h2>
+    <div class="tools-grid">
+      <a class="tool-link" href="web-table-to-csv.html"><i>GUIDE</i><b>Web Table to CSV</b><span>Copy a table from any web page and download clean CSV — no upload, no account.</span></a>
+<a class="tool-link" href="scrape-table-to-sheets.html"><i>GUIDE</i><b>Scrape Table to Google Sheets</b><span>Paste a web table into Google Sheets without add-ons, code or uploads.</span></a>
+<a class="tool-link" href="table-capture-alternative.html"><i>GUIDE</i><b>Table Capture Alternative</b><span>A free, local Chrome extension for web tables → Excel, Sheets, CSV and Markdown.</span></a>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="cols">
+      <div class="footer-brand">
+        <a class="brand" href="index.html"><img src="assets/favicon.svg" alt="" width="24" height="24">GridToSheet</a>
+        <p>Copy any web table to Excel, Google Sheets, CSV or Markdown. Free tools run 100% in your browser.</p>
+      </div>
+      <div>
+        <h3>Free tools</h3>
+        <ul>
+          <li><a href="html-table-to-csv.html">HTML table to CSV</a></li>
+          <li><a href="html-table-to-excel.html">HTML table to Excel</a></li>
+          <li><a href="html-table-to-markdown.html">HTML table to Markdown</a></li>
+          <li><a href="html-table-to-json.html">HTML table to JSON</a></li>
+          <li><a href="csv-to-markdown.html">CSV to Markdown</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Guides</h3>
+        <ul>
+          <li><a href="web-table-to-csv.html">Web table to CSV</a></li>
+          <li><a href="scrape-table-to-sheets.html">Scrape table to Google Sheets</a></li>
+          <li><a href="table-to-markdown.html">Table to Markdown</a></li>
+          <li><a href="table-capture-alternative.html">Table Capture alternative</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>GridToSheet</h3>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="privacy.html">Privacy</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="sitemap.xml">Sitemap</a></li>
+          <li><a href="https://github.com/2chil/GridToSheet" rel="noopener">GitHub</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>RunLocalTools</h3>
+        <ul>
+          <li><a href="https://runlocaltools.com/">RunLocalTools — all local tools</a></li>
+          <li><a href="https://snipbg.runlocaltools.com/">SnipBG — Background remover</a></li>
+          <li><a href="https://textorbit.runlocaltools.com/">TextOrbit — Image &amp; PDF OCR</a></li>
+          <li><a href="https://signlane.runlocaltools.com/">SignLane — Fill &amp; sign PDFs</a></li>
+          <li><a href="https://saveimageas.runlocaltools.com/">Save Image As — Image converter &amp; extension</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 GridToSheet · Free tools run 100% in your browser.</span>
+      <nav aria-label="Footer">
+        <a href="privacy.html#cookies">Cookies</a>
+        <button type="button" class="link-btn" data-cookie-settings>Cookie settings</button>
+        <a href="sitemap.xml">Sitemap</a>
+        <a href="https://github.com/2chil/GridToSheet" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+<script src="assets/js/analytics.js" defer></script>
+<script src="assets/consent.js" defer></script>
+<script src="assets/js/numbers.js"></script>
+<script src="assets/js/grid.js"></script>
+<script src="assets/js/tableparse.js"></script>
+<script src="assets/js/tools.js"></script>
+</body>
+</html>

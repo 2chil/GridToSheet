@@ -147,11 +147,24 @@ table.compare td.no { color: var(--muted-2); }
 .faq details p { color: var(--muted); margin: 0 0 14px; font-size: 14.5px; }
 
 /* footer */
-.site-footer { border-top: 1px solid var(--line); margin-top: 50px; padding: 30px 0 40px; color: var(--muted); font-size: 14px; }
-.site-footer .wrap { display: flex; flex-wrap: wrap; gap: 18px; align-items: center; justify-content: space-between; }
-.site-footer nav { display: flex; flex-wrap: wrap; gap: 16px; }
-.site-footer a { color: var(--muted); }
+.site-footer { border-top: 1px solid var(--line); margin-top: 50px; padding: 34px 0 40px; color: var(--muted); font-size: 14px; }
+.site-footer .cols { display: grid; grid-template-columns: 1.4fr 0.95fr 0.95fr 0.8fr 1.35fr; gap: 26px; }
+.site-footer h3 { font-size: .74rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin: 0 0 10px; }
+.site-footer ul { list-style: none; padding: 0; margin: 0; }
+.site-footer li { margin-bottom: 6px; }
+.site-footer .brand { display: inline-flex; align-items: center; gap: 8px; color: var(--text); font-weight: 800; margin-bottom: 10px; }
+.site-footer .brand img { width: 24px; height: 24px; }
+.site-footer .footer-brand p { margin: 0; max-width: 260px; }
+.site-footer .footer-bottom { display: flex; flex-wrap: wrap; gap: 12px 18px; align-items: center; justify-content: space-between; margin-top: 26px; padding-top: 18px; border-top: 1px solid var(--line); }
+.site-footer .footer-bottom nav { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; }
+.site-footer a { color: #b6c6d8; }
 .site-footer a:hover { color: #fff; }
+@media (max-width: 900px) {
+  .site-footer .cols { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 560px) {
+  .site-footer .cols { grid-template-columns: 1fr; }
+}
 
 /* prose (privacy/about/legal) */
 .prose { max-width: 780px; }

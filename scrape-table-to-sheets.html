@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<!-- Google Consent Mode v2 + Google tag (gtag.js) -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('consent', 'default', {
+    ad_storage: 'denied',
+    ad_user_data: 'denied',
+    ad_personalization: 'denied',
+    analytics_storage: 'denied',
+    wait_for_update: 500
+  });
+  try {
+    if (localStorage.getItem('gts_consent') === 'granted') {
+      gtag('consent', 'update', { analytics_storage: 'granted' });
+    }
+  } catch (e) {}
+  gtag('js', new Date());
+  gtag('config', 'G-RKMNZ6RER8');
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-RKMNZ6RER8"></script>
+<title>Scrape a Web Table to Google Sheets — Free, No Add-on, In-Browser</title>
+<meta name="description" content="Paste an HTML table copied from any website and copy it straight into Google Sheets (TSV + rich HTML) or download CSV/.xlsx. Free, local, no add-on or login." />
+<link rel="canonical" href="https://gridtosheet.runlocaltools.com/scrape-table-to-sheets.html" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta name="theme-color" content="#0a0f1f" />
+<meta property="og:site_name" content="GridToSheet" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Scrape a Web Table to Google Sheets — Free, No Add-on, In-Browser" />
+<meta property="og:description" content="Paste an HTML table copied from any website and copy it straight into Google Sheets (TSV + rich HTML) or download CSV/.xlsx. Free, local, no add-on or login." />
+<meta property="og:url" content="https://gridtosheet.runlocaltools.com/scrape-table-to-sheets.html" />
+<meta property="og:image" content="https://gridtosheet.runlocaltools.com/assets/og-image.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Scrape a Web Table to Google Sheets — Free, No Add-on, In-Browser" />
+<meta name="twitter:description" content="Paste an HTML table copied from any website and copy it straight into Google Sheets (TSV + rich HTML) or download CSV/.xlsx. Free, local, no add-on or login." />
+<meta name="twitter:image" content="https://gridtosheet.runlocaltools.com/assets/og-image.png" />
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="assets/style.css" />
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebApplication",
+   "name": "Scrape table to Google Sheets",
+   "url": "https://gridtosheet.runlocaltools.com/scrape-table-to-sheets.html",
+   "applicationCategory": "UtilitiesApplication",
+   "operatingSystem": "Any browser",
+   "isAccessibleForFree": true,
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   },
+   "description": "Paste an HTML table copied from any website and copy it straight into Google Sheets (TSV + rich HTML) or download CSV/.xlsx. Free, local, no add-on or login."
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "GridToSheet",
+     "item": "https://gridtosheet.runlocaltools.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Scrape table to Google Sheets",
+     "item": "https://gridtosheet.runlocaltools.com/scrape-table-to-sheets.html"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "How do I scrape a table from a website into Google Sheets without an add-on?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Copy the table from the page, paste it into this converter, press Copy for Excel / Google Sheets, then paste into Google Sheets. No extension, add-on, script or login is needed."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can Google Sheets import a table directly from a URL?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Google Sheets' IMPORTHTML function can pull simple tables but breaks on logins, JavaScript-rendered pages, merged cells and complex layouts. Copying the rendered table and cleaning it here works for any page you can see."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does this keep numbers and dates correct?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. Numbers keep their thousands and decimal separators, percentages become real fractions, and codes with leading zeros or long IDs stay text."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is it free and private?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes — free, unlimited, and the conversion happens in your browser. The table is never uploaded to us."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What about tables that only load when you scroll?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Paste the rows you can copy, or use the GridToSheet Chrome extension — its Pro scroll capture scrolls the page or grid, stitches every loaded row and removes duplicates."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body data-tool="excel">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="assets/favicon.svg" alt="" width="28" height="28">GridToSheet</a>
+    <nav class="site-nav" aria-label="Main">
+      <a class="nav-hide-m" href="index.html#features">Features</a>
+      <a class="nav-hide-m" href="index.html#pro">Pro</a>
+      <a href="index.html#tools">Free tools</a>
+      <a class="nav-hide-m" href="privacy.html">Privacy</a>
+      <a class="nav-hide-m" href="about.html">About</a>
+      <a class="nav-cta" href="index.html#install">Get the extension</a>
+    </nav>
+  </div>
+</header>
+<main id="main" class="wrap tool-page">
+  <p class="breadcrumb"><a href="index.html">Home</a> / <a href="index.html#tools">Free tools</a> / Scrape table to Google Sheets</p>
+  <span class="kicker">Free web tool · runs in your browser</span>
+  <h1>Scrape a Web Table to Google Sheets</h1>
+  <p class="lead">Copy a table from a website and paste it into Google Sheets with clean rows and columns — no add-on, no script, no account. Free and fully in your browser.</p>
+
+  <section class="tool" aria-label="Scrape table to Google Sheets converter">
+    <div class="drop-zone" id="dropZone">
+      <textarea id="toolInput" spellcheck="false" aria-label="Paste a table here" placeholder="Copy the table from the web page (Ctrl+C), then paste it here…"></textarea>
+    </div>
+    <div class="tool-actions">
+      <button type="button" class="btn btn-primary" id="toolPasteBtn">Paste from clipboard</button>
+      <label class="btn btn-ghost">Choose file…<input type="file" id="toolFile" accept=".html,.htm,.txt,.csv,.tsv,.md" hidden></label>
+      <button type="button" class="btn btn-ghost" id="toolClearBtn">Clear</button>
+    </div>
+    <p class="status" id="toolStatus" role="status" aria-live="polite"></p>
+    <div id="tablePicker" class="tool-actions" hidden></div>
+
+    <div id="previewWrap" hidden>
+      <p class="preview-meta" id="previewMeta"></p>
+      <div class="preview-scroll"><table class="data-preview" id="previewTable"></table></div>
+      <div class="result-actions" id="resultActions"></div>
+    </div>
+
+    <div class="tool-notes">
+      <div><b>Nothing is uploaded</b>The conversion runs in this tab with JavaScript. No server, no account, no upload — only optional, consent-based page analytics (see <a href="privacy.html#cookies">Privacy</a>).</div>
+      <div><b>Works offline</b>Save the page and use it without a network connection — all code and libraries are local.</div>
+      <div><b>Merged cells handled</b>Colspan and rowspan are expanded so every column stays aligned.</div>
+    </div>
+  </section>
+
+  
+
+  <div class="prose">
+    <h2>How to move a web table into Google Sheets</h2>
+    <ol>
+      <li><strong>Copy the table</strong> on the website: select it with your mouse and press <code>Ctrl+C</code> (⌘C).</li>
+      <li><strong>Paste</strong> it into the box above — the preview shows the cleaned grid with merged cells expanded.</li>
+      <li>Press <strong>Copy for Excel / Google Sheets</strong> and paste into cell A1 of your Google Sheet (or download CSV / .xlsx and import it).</li>
+    </ol>
+
+    <h2>What this converter handles</h2>
+    <ul>
+      <li>Tables copied from any website, including <code>colspan</code> / <code>rowspan</code> merged headers, expanded so every row lines up.</li>
+      <li>Locale-aware numbers: <code>1,420</code> stays 1,420, <code>1.420,50</code> becomes 1420.5, <code>12,5 %</code> becomes 0.125 with a percent format.</li>
+      <li>Rich HTML + plain TSV on the clipboard, so Google Sheets keeps formatting and column structure instead of dumping everything into one cell.</li>
+      <li>CSV and real Excel <code>.xlsx</code> downloads when you prefer File → Import.</li>
+      <li>Codes with leading zeros, long IDs and dates stay text.</li>
+    </ul>
+
+    <h2>Good to know</h2>
+    <p>Google Sheets accepts tab-separated values directly — the copy button puts a TSV table and an HTML table on your clipboard, and Sheets picks the rich version.</p>
+<p>Nothing is uploaded: the conversion runs in this tab, and the data only reaches Google Sheets when you paste it there yourself.</p>
+<p>Scraping pages repeatedly? The <a href="index.html#install">GridToSheet Chrome extension</a> detects tables on the page, scrolls lazy-loaded grids and copies with one click (Pro adds .xlsx, multi-table export and column filters).</p>
+
+    <h2>Frequently asked questions</h2>
+    <div class="faq">
+<details><summary>How do I scrape a table from a website into Google Sheets without an add-on?</summary><p>Copy the table from the page, paste it into this converter, press Copy for Excel / Google Sheets, then paste into Google Sheets. No extension, add-on, script or login is needed.</p></details>
+<details><summary>Can Google Sheets import a table directly from a URL?</summary><p>Google Sheets&#x27; IMPORTHTML function can pull simple tables but breaks on logins, JavaScript-rendered pages, merged cells and complex layouts. Copying the rendered table and cleaning it here works for any page you can see.</p></details>
+<details><summary>Does this keep numbers and dates correct?</summary><p>Yes. Numbers keep their thousands and decimal separators, percentages become real fractions, and codes with leading zeros or long IDs stay text.</p></details>
+<details><summary>Is it free and private?</summary><p>Yes — free, unlimited, and the conversion happens in your browser. The table is never uploaded to us.</p></details>
+<details><summary>What about tables that only load when you scroll?</summary><p>Paste the rows you can copy, or use the GridToSheet Chrome extension — its Pro scroll capture scrolls the page or grid, stitches every loaded row and removes duplicates.</p></details>
+</div>
+
+    <div class="callout">
+      <p><strong>Doing this every day?</strong> The GridToSheet Chrome extension does the same thing with one click on any page — it detects HTML tables, ARIA grids and div-based data grids, highlights them on hover and copies straight to Excel, Google Sheets, CSV or Markdown. Free forever; Pro adds real <code>.xlsx</code>, multi-table export, scroll capture and column filters.</p>
+      <p><a href="index.html#install">Get the extension</a> · <a href="index.html#tools">More free tools</a></p>
+    </div>
+  </div>
+
+  <section class="related">
+    <h2>More free table tools</h2>
+    <div class="tools-grid">
+      <a class="tool-link" href="html-table-to-csv.html"><i>FREE TOOL</i><b>HTML Table to CSV</b><span>Convert a pasted HTML table to CSV — RFC 4180 quoting, UTF-8 BOM for Excel.</span></a>
+<a class="tool-link" href="html-table-to-excel.html"><i>FREE TOOL</i><b>HTML Table to Excel (.xlsx)</b><span>Turn a pasted HTML table into a real Excel workbook with numeric cells and number formats.</span></a>
+<a class="tool-link" href="html-table-to-markdown.html"><i>FREE TOOL</i><b>HTML Table to Markdown</b><span>Convert a pasted HTML table to a GitHub-flavoured Markdown table for Notion, Obsidian, GitHub or LLM prompts.</span></a>
+<a class="tool-link" href="html-table-to-json.html"><i>FREE TOOL</i><b>HTML Table to JSON</b><span>Convert a pasted HTML table to a JSON array of objects keyed by the header row.</span></a>
+<a class="tool-link" href="csv-to-markdown.html"><i>FREE TOOL</i><b>CSV to Markdown Table</b><span>Paste CSV, TSV or Excel-copied cells and get a clean Markdown table.</span></a>
+    </div>
+  </section>
+
+  <section class="related">
+    <h2>Table guides</h2>
+    <div class="tools-grid">
+      <a class="tool-link" href="web-table-to-csv.html"><i>GUIDE</i><b>Web Table to CSV</b><span>Copy a table from any web page and download clean CSV — no upload, no account.</span></a>
+<a class="tool-link" href="table-to-markdown.html"><i>GUIDE</i><b>Table to Markdown</b><span>Turn a pasted table into a GitHub-flavoured Markdown table for docs and AI prompts.</span></a>
+<a class="tool-link" href="table-capture-alternative.html"><i>GUIDE</i><b>Table Capture Alternative</b><span>A free, local Chrome extension for web tables → Excel, Sheets, CSV and Markdown.</span></a>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="cols">
+      <div class="footer-brand">
+        <a class="brand" href="index.html"><img src="assets/favicon.svg" alt="" width="24" height="24">GridToSheet</a>
+        <p>Copy any web table to Excel, Google Sheets, CSV or Markdown. Free tools run 100% in your browser.</p>
+      </div>
+      <div>
+        <h3>Free tools</h3>
+        <ul>
+          <li><a href="html-table-to-csv.html">HTML table to CSV</a></li>
+          <li><a href="html-table-to-excel.html">HTML table to Excel</a></li>
+          <li><a href="html-table-to-markdown.html">HTML table to Markdown</a></li>
+          <li><a href="html-table-to-json.html">HTML table to JSON</a></li>
+          <li><a href="csv-to-markdown.html">CSV to Markdown</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Guides</h3>
+        <ul>
+          <li><a href="web-table-to-csv.html">Web table to CSV</a></li>
+          <li><a href="scrape-table-to-sheets.html">Scrape table to Google Sheets</a></li>
+          <li><a href="table-to-markdown.html">Table to Markdown</a></li>
+          <li><a href="table-capture-alternative.html">Table Capture alternative</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>GridToSheet</h3>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="privacy.html">Privacy</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="sitemap.xml">Sitemap</a></li>
+          <li><a href="https://github.com/2chil/GridToSheet" rel="noopener">GitHub</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>RunLocalTools</h3>
+        <ul>
+          <li><a href="https://runlocaltools.com/">RunLocalTools — all local tools</a></li>
+          <li><a href="https://snipbg.runlocaltools.com/">SnipBG — Background remover</a></li>
+          <li><a href="https://textorbit.runlocaltools.com/">TextOrbit — Image &amp; PDF OCR</a></li>
+          <li><a href="https://signlane.runlocaltools.com/">SignLane — Fill &amp; sign PDFs</a></li>
+          <li><a href="https://saveimageas.runlocaltools.com/">Save Image As — Image converter &amp; extension</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 GridToSheet · Free tools run 100% in your browser.</span>
+      <nav aria-label="Footer">
+        <a href="privacy.html#cookies">Cookies</a>
+        <button type="button" class="link-btn" data-cookie-settings>Cookie settings</button>
+        <a href="sitemap.xml">Sitemap</a>
+        <a href="https://github.com/2chil/GridToSheet" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+<script src="assets/js/analytics.js" defer></script>
+<script src="assets/consent.js" defer></script>
+<script src="assets/js/numbers.js"></script>
+<script src="assets/js/grid.js"></script>
+<script src="assets/vendor/xlsx.full.min.js"></script>
+<script src="assets/js/exporters.js"></script>
+<script src="assets/js/tableparse.js"></script>
+<script src="assets/js/tools.js"></script>
+</body>
+</html>

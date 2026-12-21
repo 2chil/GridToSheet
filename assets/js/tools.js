@@ -118,6 +118,7 @@
 
   let tables = [];
   let active = 0;
+  let lastExtractSig = '';
 
   function setStatus(text, kind) {
     statusEl.textContent = text || '';
@@ -204,6 +205,9 @@
       setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
       setStatus('Saved ' + name + ' to your downloads.', 'ok');
       track('tool_download', { tool: tool, format: cfg.download.ext, rows: t.rows, cols: t.cols });
+      if (tool === 'excel') {
+        track('excel_export', { tool: tool, method: 'download', rows: t.rows, cols: t.cols });
+      }
     });
     actionsEl.appendChild(dl);
 
@@ -235,6 +239,9 @@
         }
         setStatus(ok ? 'Copied to your clipboard.' : 'Could not access the clipboard — use the download button instead.', ok ? 'ok' : 'err');
         track('tool_copy', { tool: tool, format: cfg.download.ext, rows: t.rows, cols: t.cols, success: ok });
+        if (tool === 'excel') {
+          track('excel_export', { tool: tool, method: 'copy', rows: t.rows, cols: t.cols });
+        }
       });
       actionsEl.appendChild(cp);
     }
@@ -246,6 +253,7 @@
     const raw = input.value;
     if (!raw.trim()) {
       tables = []; active = 0;
+      lastExtractSig = '';
       setStatus('');
       renderPreview();
       return;
@@ -254,6 +262,7 @@
     if (res.kind === 'html') {
       tables = res.tables.map(function (t, i) { t.label = 'Table ' + (i + 1); return t; });
       if (!tables.length) {
+        lastExtractSig = '';
         setStatus('No <table> found in the pasted HTML. Copy the table from the page (select it and press Ctrl+C) and paste again.', 'err');
         active = 0; renderPreview(); return;
       }
@@ -263,8 +272,16 @@
       const t = res.tables[0];
       tables = (t && t.matrix && t.matrix.length) ? [Object.assign(t, { label: 'Table 1' })] : [];
       active = 0;
-      if (!tables.length) setStatus('Nothing to convert yet — paste a table, CSV or TSV text.', 'err');
+      if (!tables.length) {
+        lastExtractSig = '';
+        setStatus('Nothing to convert yet — paste a table, CSV or TSV text.', 'err');
+      }
       else setStatus('Parsed ' + t.rows + ' rows × ' + t.cols + ' columns.', 'ok');
+    }
+    const sig = tool + ':' + tables.map(function (tb) { return tb.rows + 'x' + tb.cols; }).join(',');
+    if (tables.length && sig !== lastExtractSig) {
+      lastExtractSig = sig;
+      track('table_extract', { tool: tool, tables: tables.length, rows: tables[0].rows, cols: tables[0].cols });
     }
     renderPreview();
   }

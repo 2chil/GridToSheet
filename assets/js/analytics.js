@@ -19,7 +19,7 @@
     if (href.indexOf('chromewebstore.google.com') !== -1) {
       track('extension_cta_click', { page: page, link_id: anchor.id || 'store_link' });
     } else if (href.indexOf('gumroad.com') !== -1) {
-      track('pro_click', { page: page });
+      track('pro_cta_click', { page: page, link_id: anchor.id || 'pro_link' });
     }
   });
 })();
