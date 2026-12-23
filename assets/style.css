@@ -93,6 +93,10 @@ code {
 .lead { font-size: 18px; color: var(--muted); max-width: 56ch; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 24px 0 14px; }
 .micro { font-size: 13px; color: var(--muted-2); }
+.micro a { color: var(--accent-2); }
+.hero-answer { margin: 14px 0 0; font-size: 13.5px; line-height: 1.55; color: var(--muted); max-width: 60ch; }
+.hero-answer strong { color: var(--text); }
+.hero-answer a { color: var(--accent-2); white-space: nowrap; }
 .hero-card { position: relative; }
 .hero-card img { border-radius: 16px; border: 1px solid var(--line-strong); box-shadow: var(--shadow); display: block; }
 
@@ -219,7 +223,7 @@ table.data-preview td.num { text-align: right; font-variant-numeric: tabular-num
 @media (max-width: 620px) {
   .cards, .tools-grid, .steps { grid-template-columns: 1fr; }
   .site-nav { gap: 12px; }
-  .site-nav a:not(.nav-cta):not(.nav-hide-m) { display: none; }
+  .site-nav a:not(.nav-cta) { display: none; }
   .site-header .wrap { height: 56px; }
   .hero { padding-top: 42px; }
 }
